@@ -65,7 +65,7 @@ def add_cover_page(doc, kind, title, version, conducted_by=ORG,
     """kind: 'Learner Guide' or 'LESSON PLAN'.
     org_logo: Tertiary Infotech Academy logo path; course_logo: course logo path.
     course_code: e.g. 'TGS-2025060473' (defaults to the module constant if not given)."""
-    tgs_line = f"TGS Ref No: {course_code}" if course_code else TGS
+    tgs_line = (f"TGS Ref No: {course_code}" if course_code.startswith("TGS") else f"Course Code: {course_code}") if course_code else TGS
     doc.add_paragraph()
     _img(doc, org_logo, 2.1)                              # Tertiary Infotech Academy logo
     _line(doc, ORG, 13, bold=True, color=DARK, before=2, after=1)
@@ -136,6 +136,20 @@ def add_page_numbers(doc, left_text=""):
     sp = footer.add_paragraph(); sp.alignment = WD_ALIGN_PARAGRAPH.CENTER
     sr = sp.add_run(COPYRIGHT + "  ·  www.tertiarycourses.com.sg")
     sr.font.size = Pt(7.5); sr.font.color.rgb = GREY
+
+def nw_pass(doc, fn):
+    """Run every text run (body, tables, headers, footers) through fn. Used for the non-WSQ twin."""
+    def paras(container):
+        for p in container.paragraphs: yield p
+        for t in container.tables:
+            for row in t.rows:
+                for c in row.cells: yield from paras(c)
+    parts = [doc] + [x for s in doc.sections for x in (s.header, s.footer)]
+    for part in parts:
+        for p in paras(part):
+            for r in p.runs:
+                n = fn(r.text)
+                if n != r.text: r.text = n
 
 def enable_update_fields(doc):
     """Tell Word to refresh all fields (TOC, PAGE) when the document opens."""

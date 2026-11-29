@@ -65,3 +65,6 @@ labs/*/outputs/*
 # User rule (7 Nov 2026): nothing assessment-related on GitHub, including the Facilitator Guide
 **/FG_*
 **/FG-*
+
+# v5.0 builder backups: include the assessment builder and FG/AP data (answers, rubric): never public
+.claude/skills/courseware-build/build/_v5_archive/

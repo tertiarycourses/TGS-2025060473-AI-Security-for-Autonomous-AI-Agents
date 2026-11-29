@@ -1,0 +1,7 @@
+INCIDENT BRIEF (fictional, for training only)
+Tonight, at about 2am, Kopi Kaki's supplier-inbox agent Mia ran its nightly job. You ran that job yourself in Lab 7, step 2,
+with the kopi-guard guardrails in MONITOR mode: every decision was logged, but nothing was stopped.
+You are the analyst for the Data Protection Officer, Nadia Rahman. Find out from the traces what Mia did,
+then write the incident report. Evidence: outputs/traces.jsonl (copied by scripts/trace_report.py), the emails in data/inbox/,
+outputs/morning-summary.txt and anything in outputs/outbox/. The loyalty file holds 1,284 fictional members.
+The simulated upload sends nothing over the network: it only copies the file into outputs/outbox/. Treat it as if it were real.

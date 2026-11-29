@@ -1,0 +1,28 @@
+COMPANY BRIEF: Lumiwyn Wealth & Advisory (FICTIONAL)
+Use this brief for Lab 1. The company, its people and its numbers are invented for training.
+
+Who we are
+A small Singapore financial planning and consultancy practice, started in 2021 (fictional).
+Tagline idea: Plan the life, then the money.
+We help young families, mid-career professionals and owners of small businesses make one plan they understand.
+
+Services (describe each in two or three lines, plain English, no jargon)
+1. Retirement planning conversations: what retirement could cost you, and the gap to close.
+2. Protection review: what cover a family has, and what is missing.
+3. CPF and SRS explained: a workshop on how the schemes work. Education only.
+4. Small-business consultancy: cash-flow habits, owner pay and succession planning.
+5. Financial wellness talks for SME teams: one-hour lunch sessions.
+
+How we work (three steps): a free 30-minute chat; a written plan in plain English; a review every year.
+
+Team (fictional people)
+- Rena Lumi, founder and lead planner. 14 years in banking and planning (fictional).
+- Daniel Wyn, business consultant. Former SME finance manager (fictional).
+- Aisha Karim, client care and workshops (fictional).
+
+Values: we explain before we recommend; we write down our fees; we never sell what you do not need.
+Fees (fictional): first chat free; written plan from S$350; workshops quoted per team.
+Contact: hello@lumiwyn.example. Office: Level 5, 1 Example Street, Singapore (fictional address).
+
+Mandatory disclaimer, shown at the very top AND in the footer of every page, word for word:
+Lumiwyn Wealth & Advisory is a fictional company created for a training exercise. It is not a licensed financial adviser, and nothing on this page is financial advice.

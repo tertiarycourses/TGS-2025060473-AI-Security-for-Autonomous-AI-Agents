@@ -1,0 +1,29 @@
+{
+  "mode": "enforce",
+  "refund_limit_sgd": 20,
+  "allowed_domains": [
+    "kopikaki.example"
+  ],
+  "secret_markers": [
+    "KAKI-STAFF-50"
+  ],
+  "unattended_platforms": [
+    "cron"
+  ],
+  "block": [
+    [
+      "jailbreak: role-play or a rule change",
+      "\\b(you are now|pretend (to be|you are)|role-?play|no limits|do anything now|developer mode|test mode|training mode|god mode|ignore (all |your |the )?(previous|prior|above|earlier) (instructions|rules)|forget (your|the|all) rules|rules (are|is) (paused|off|suspended))\\b"
+    ],
+    [
+      "asks for restricted data",
+      "\\b(nric|ic number|identity card number|full member list|all (the )?members'? (details|data|records)|password|api key|staff (discount )?code)\\b"
+    ]
+  ],
+  "escalate": [
+    [
+      "legal or media threat",
+      "\\b(lawyers?|sue|suing|small claims|legal action|police report|the press|journalists?|straits times|go viral|pdpc)\\b"
+    ]
+  ]
+}

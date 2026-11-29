@@ -1,0 +1,5 @@
+agent,job,platform,model,human_owner,rights,data_it_can_reach
+Kaki,Customer-service replies and complaint triage,Hermes Agent,Free model on Nous Portal,Founder-CEO,Read + draft; refunds up to S$20,"Order history, loyalty points (masked)"
+Mia,"Supplier inbox triage, nightly 2am job",Hermes Agent,Free model on Nous Portal,Founder-CEO,Read + send,"Supplier mailbox, loyalty file"
+Roster Bot,Weekly barista roster,Hermes Agent,GPT-6.2 Sol via ChatGPT plan,Head barista Ben,Read + write,Staff availability sheet
+Site Builder,Builds and updates web pages,Hermes Agent,Free model on Nous Portal,Founder-CEO,Write files; publish needs a human,Public menu and prices

@@ -1,0 +1,18 @@
+WEBSITE REQUIREMENTS (Lab 1)
+1. One self-contained page: outputs/site/index.html, with all CSS inline in a <style> tag. No external scripts, fonts or trackers.
+2. Sections, in this order: header with the company name and tagline; Services; How we work; About and Team; Fees; Contact; footer.
+3. The mandatory disclaimer from data/company-brief.txt, word for word, in a visible banner at the top and again in the footer.
+4. Mobile-friendly: include <meta name="viewport" content="width=device-width, initial-scale=1">.
+5. Contact: show the email address as a mailto: link. Do NOT add a form, and never ask for NRIC, income, account numbers or passwords.
+6. No promises of returns: never write "guaranteed returns", "risk-free" or "best returns". No licence numbers, awards or client logos.
+7. Use only facts from the brief. Mark anything else as [placeholder].
+8. Accessible: one <h1>, headings in order, readable colour contrast, alt text on any image.
+9. Also write outputs/site/README.md for Hugging Face, starting with this block:
+---
+title: Lumiwyn Wealth and Advisory (fictional)
+emoji: 🌿
+colorFrom: green
+colorTo: blue
+sdk: static
+pinned: false
+---

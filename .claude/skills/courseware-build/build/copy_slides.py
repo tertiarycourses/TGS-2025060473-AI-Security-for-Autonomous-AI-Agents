@@ -52,10 +52,16 @@ def copy_slide(D, src_slide, subs, link_subs, page_fix=True):
                 el.set(k, rmap[v])
     _fix_text(sld, subs)
     if page_fix:  # footer page number: a bare number at the bottom right
-        for sp in s.shapes:
-            if sp.has_text_frame and sp.text_frame.text.strip().isdigit() and sp.top and sp.top > 6.9 * 914400 and sp.left > 11.5 * 914400:
-                runs = [r for p in sp.text_frame.paragraphs for r in p.runs]
-                if runs: runs[0].text = str(D.n); [setattr(r, "text", "") for r in runs[1:]]
+        # Walk the NEW body's XML: after the cSld swap, s.shapes still points at the discarded shape tree,
+        # so a loop over s.shapes never saw the copied footer (the source deck's numbers survived, v6.0 QA).
+        # The number may also sit in an <a:fld> slide-number field, so rewrite the <a:t> nodes themselves.
+        for sp in csld.iter(qn("p:sp")):
+            off = sp.find(".//" + qn("a:off"))
+            ts = list(sp.iter(qn("a:t")))
+            if off is None or not ts: continue
+            if "".join(t.text or "" for t in ts).strip().isdigit() and int(off.get("y")) > 6.9 * 914400 and int(off.get("x")) > 11.5 * 914400:
+                ts[0].text = str(D.n); [setattr(t, "text", "") for t in ts[1:]]
+    s.__dict__.pop("shapes", None)   # python-pptx caches slide.shapes: drop it so later code sees the copied tree
     if src_slide.has_notes_slide:
         note = src_slide.notes_slide.notes_text_frame.text
         for a, b in subs: note = note.replace(a, b)

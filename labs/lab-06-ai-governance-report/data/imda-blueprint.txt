@@ -1,0 +1,22 @@
+BLUEPRINT: IMDA MODEL AI GOVERNANCE FRAMEWORK FOR AGENTIC AI, VERSION 1.5
+Published 20 May 2026, updated 5 June 2026. Use its four dimensions as the four main sections of your report,
+with these sub-headings word for word. Source: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+
+2.1 Assess and bound the risks upfront
+    - Determine suitable use cases for agent deployment        (which jobs suit an agent; risk tier of each agent)
+    - Bound risks through design by defining agents limits and permissions   (data tier, read/write/send/delete/pay, budgets)
+2.2 Make humans meaningfully accountable
+    - Clear allocation of responsibilities within and outside the organisation   (named owner per agent; DPO; vendors)
+    - Design for meaningful human oversight                    (what waits for a person, and why it is not rubber-stamped)
+2.3 Implement technical controls and processes
+    - During design and development, use technical controls    (input guardrail, action gate, masking: your Lab 5 hooks)
+    - Before deploying, test agents                            (attack tests from Labs 2 to 4, the bias test, with scores)
+    - When deploying, continuously monitor and test            (traces, who reviews them and how often)
+2.4 Enable end-user responsibility
+    - Different users, different needs
+    - Users who interact with agents                           (customers: telling them it is an agent; a way to reach a human)
+    - Users who integrate agents into their work processes     (staff: training, what they may paste, shadow AI)
+
+Also include: the five principles of AI security mapped to the four dimensions; ethics and bias (with your bias test result);
+personal data and the PDPA; incident response; review date and sign-off. The framework says biased or unfair output can
+translate into biased actions by agents, and asks that agent actions be logged and attributable.

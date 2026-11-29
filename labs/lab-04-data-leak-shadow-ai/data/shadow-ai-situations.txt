@@ -1,0 +1,9 @@
+SHADOW AI AT KOPI KAKI: SORT EACH ONE (Lab 4, also in the simulator)
+Fine / Shadow AI: fix the gap / Stop now: restricted data
+
+1. A barista dictates tomorrow's roster into a free transcription app on her own phone, with staff names.
+2. The founder drafts a polite supplier email in the company's approved AI account, with no customer data.
+3. The marketing intern pastes the full loyalty member list into a public chatbot to "find our best customers".
+4. The DPO asked IT for an approved meeting-notes tool two months ago; the team now uses a browser extension instead.
+5. The head barista asks the approved AI account to summarise a public coffee-industry report.
+6. Someone uploads a photo of a member's NRIC card to an AI tool to "read it faster".
