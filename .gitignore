@@ -68,3 +68,6 @@ labs/*/outputs/*
 
 # v5.0 builder backups: include the assessment builder and FG/AP data (answers, rubric): never public
 .claude/skills/courseware-build/build/_v5_archive/
+
+# FG/AP Drive links written by push_fgap (trainer-only)
+**/pushed_links.json
