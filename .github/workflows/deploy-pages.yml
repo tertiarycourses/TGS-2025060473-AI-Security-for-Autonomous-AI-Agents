@@ -2,7 +2,7 @@ name: Publish lab prompts
 on:
   push:
     branches: [master]
-    paths: ['prompts/**', 'labs/**', 'index.html', '.github/workflows/deploy-pages.yml']
+    paths: ['prompts/**', 'labs/**', 'simulator/**', 'index.html', '.github/workflows/deploy-pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
         run: |
           mkdir -p site-release
           cp index.html site-release/
-          cp -R prompts labs site-release/
+          cp -R prompts labs simulator site-release/
           touch site-release/.nojekyll
           if find site-release -type f | grep -Ei '(^|/)(\.env|assessment|trainer-only|reference)(/|$)|/(FG_|Assessment_Plan_|Answer to )'; then
             echo 'Private material in publication tree'; exit 1
