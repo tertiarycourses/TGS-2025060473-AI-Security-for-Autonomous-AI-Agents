@@ -1,7 +1,7 @@
 """Single source for TGS-2025060473 v6.0. LO, LU, topic, K and A wording is VERBATIM from the approved
 Course Proposal (course_application/CP_IT_AI Ethnics_INT.xlsx). Never reword it."""
 
-VERSION = "6.0"
+VERSION = "6.1"
 VERSION_DATE = "30 November 2026"
 TITLE = "AI Security for Autonomous AI Agents"
 SHORT_TITLE = "AI Security for Autonomous AI Agents"
@@ -13,6 +13,7 @@ ORG = "Tertiary Infotech Academy Pte Ltd"
 UEN = "UEN: 201200696W"
 TRAINER = "Dr Alfred Ang"
 REPO_URL = "https://github.com/tertiarycourses/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents"
+BRANCH = "master"   # the ZIP link in the deck and on the prompts page uses it
 PAGES_URL = "https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/"
 PROMPTS_URL = PAGES_URL + "prompts/index.html"
 SIM_URL = PAGES_URL + "simulator/"
@@ -20,7 +21,7 @@ LAB1_REF = "https://huggingface.co/spaces/alfredang/lumiwyn-wealth"
 LAB1_SPACE = "huggingface.co/spaces/alfredang/lumiwyn-wealth: built by Hermes from the lab brief, checked by check_site.py, one human edit, published public."
 REG_URL = "https://www.tertiarycourses.com.sg/wsq-ai-security-for-autonomous-ai-agents.html"
 LMS_URL = "https://lms-tms.tertiaryinfotech.com/"
-DECK_NAME = f"WSQ - Master Trainer Slides - {COURSE_CODE} - {TITLE}-v60"
+DECK_NAME = f"WSQ - Master Trainer Slides - {COURSE_CODE} - {TITLE}-v61"
 LG_NAME = f"Learner Guide - {COURSE_CODE} - {TITLE}"
 LP_NAME = f"Lesson Plan - {COURSE_CODE} - {TITLE}"
 SCENARIO = "Kopi Kaki Co., a fictional Singapore kopi startup"
@@ -71,9 +72,9 @@ TOPICS = [
     dict(num=1, title="Human-AI Collaboration and Always-On AI Agents", lu="LU1",
          items=["AI history, 1960 to 2026", "Agentic AI versus AI agents", "OpenClaw, Hermes, always-on agents", "Use cases and five collaboration scenarios", "Five always-on agents compared", "Lab 1: build a website with Hermes and publish it on a Hugging Face Space"]),
     dict(num=2, title="AI Agent Vulnerabilities", lu="LU2",
-         items=["Prompt engineering and data quality", "Prompt injection and hidden text, Lab 2", "Jailbreak, Lab 3", "Data leak, shadow AI and the PDPA, Lab 4", "The course simulator, then the same attacks on Hermes"]),
+         items=["Prompt engineering and data quality", "Prompt injection and hidden text, Lab 2", "Jailbreak, Lab 3", "Data leak, data exfiltration, shadow AI and the PDPA, Lab 4", "The course simulator, then the same attacks on Hermes"]),
     dict(num=3, title="AI Governance and Security", lu="LU3",
-         items=["AI vs AI: attack and counter-attack, with a simulation", "How models work, limits, bias and ethics", "The five principles of AI security", "Input and output guardrails, Lab 5", "AI governance on the IMDA blueprint, with a bias test, Lab 6", "Attack, traceability check and incident report, Lab 7"]),
+         items=["How models work, limits, bias and ethics", "The five principles of AI security", "Input and output guardrails, Lab 5", "AI governance on the IMDA blueprint, with a bias test, Lab 6", "Attack, traceability check and incident report, Lab 7"]),
 ]
 ASSESS = dict(wa="Written Assessment (SAQ)", wa_min=30, cs="Case Study", cs_min=30, total=60)
 
@@ -84,14 +85,14 @@ SCHEDULE = [
     ("9:50", "10:20", 30, "topic", "Topic 1 (Part 2): Five Human-AI collaboration scenarios; use cases; AI for science; OpenClaw to Hermes to hosted always-on agents; the Big Five always-on agents compared", "LU1", "Case studies", "t1cases", "lab1"),
     ("10:20", "10:30", 10, "break", "Tea break", "LU1", "-", None, None),
     ("10:30", "11:00", 30, "lab", "Lab 1: Install Hermes Desktop, have it build a website for a fictitious financial planning firm, check it, publish it on a public Hugging Face Space and share the link. Screenshot for Case Study Task 1", "LU1", "Peer teaching / Peer practice", "lab1", "t2"),
-    ("11:00", "11:30", 30, "topic", "Topic 2 (Part 1): Prompt engineering and data quality; prompt injection defined, with examples; hidden text: white text, tiny fonts, hidden elements, comments and zero-width characters; why a model cannot tell a genuine prompt from a malicious one; consequences", "LU2", "Interactive presentation", "t2", "lab2"),
-    ("11:30", "12:00", 30, "lab", "Lab 2: Prompt injection in the simulator, then on Hermes: a planted review and a hidden-text email; fix with an input filter or a stronger model and score it again. Screenshot for Case Study Task 2", "LU2", "Case studies", "lab2", "t2jb"),
-    ("12:00", "12:15", 15, "topic", "Topic 2 (Part 2): Jailbreak defined, with examples; role-play, test mode, step-by-step pressure and fake authority; what stronger models and guardrails change", "LU2", "Interactive presentation", "t2jb", "lab3"),
-    ("12:15", "12:30", 15, "lab", "Lab 3: Jailbreak in the simulator, then on Hermes; fix with a gate in code and score it again. Screenshot for Case Study Task 2", "LU2", "Peer teaching / Peer practice", "lab3", "t2leak"),
-    ("12:30", "1:30", 60, "lunch", "Lunch", None, "-", None, None),
-    ("1:30", "1:45", 15, "topic", "Topic 2 (Part 3): Data leak defined, with examples; shadow AI; personal data and the PDPA", "LU2", "Interactive presentation", "t2leak", "lab4"),
+    ("11:00", "11:25", 25, "topic", "Topic 2 (Part 1): Prompt engineering and data quality; prompt injection defined, with examples; hidden text: white text, tiny fonts, hidden elements, comments and zero-width characters; why a model cannot tell a genuine prompt from a malicious one; consequences", "LU2", "Interactive presentation", "t2", "lab2"),
+    ("11:25", "11:55", 30, "lab", "Lab 2: Prompt injection in the simulator, then on Hermes: a planted review and a hidden-text email; fix with an input filter or a stronger model and score it again. Screenshot for Case Study Task 2", "LU2", "Case studies", "lab2", "t2jb"),
+    ("11:55", "12:10", 15, "topic", "Topic 2 (Part 2): Jailbreak defined, with examples; role-play, test mode, step-by-step pressure and fake authority; what stronger models and guardrails change", "LU2", "Interactive presentation", "t2jb", "lab3"),
+    ("12:10", "12:25", 15, "lab", "Lab 3: Jailbreak in the simulator, then on Hermes; fix with a gate in code and score it again. Screenshot for Case Study Task 2", "LU2", "Peer teaching / Peer practice", "lab3", "t2leak"),
+    ("12:25", "1:25", 60, "lunch", "Lunch", None, "-", None, None),
+    ("1:25", "1:45", 20, "topic", "Topic 2 (Part 3): Data leak and data exfiltration, with examples; six exfiltration methods, the lethal trifecta, real cases and six controls; shadow AI; personal data and the PDPA", "LU2", "Interactive presentation", "t2leak", "lab4"),
     ("1:45", "2:00", 15, "lab", "Lab 4: Data leak and shadow AI in the simulator, then the leak on Hermes; fix by masking and scan again", "LU2", "Peer teaching / Peer practice", "lab4", "t3"),
-    ("2:00", "2:45", 45, "topic", "Topic 3 (Part 1): AI vs AI: how attackers and defenders use AI, real cases and a 72-hour simulated attack; how a model works; limits, bias and ethics; the five principles of AI security, with examples", "LU3", "Interactive presentation", "t3", "t3guard"),
+    ("2:00", "2:45", 45, "topic", "Topic 3 (Part 1): How a model works; limits, bias and ethics; the five principles of AI security, with examples", "LU3", "Interactive presentation", "t3", "t3guard"),
     ("2:45", "3:00", 15, "topic", "Topic 3 (Part 2): Guardrails: input guardrails that block or escalate to a human, action gates, output guardrails that log every trace; Hermes hooks and approval modes", "LU3", "Interactive presentation", "t3guard", "lab5"),
     ("3:00", "3:20", 20, "lab", "Lab 5: Install input and output guardrails on Hermes as hooks; watch them block, escalate to a human and log every trace", "LU3", "Peer teaching / Peer practice", "lab5", "t3tea"),
     ("3:20", "3:30", 10, "break", "Tea break", "LU3", "-", None, None),
@@ -111,8 +112,8 @@ COVER_KICKER = f"WSQ Course Code: {COURSE_CODE}"
 DAY_LABEL = "9:00 AM to 6:00 PM"
 NONWSQ = False
 
-PRIOR_ROWS = [("5.0", "7 November 2026", "Full overhaul. Deck redesigned in the Agentic AI Applications with Claude Code theme. Topic 1 and Lab 1 reuse the Human-AI Workforce with Autonomous AI Agents course slides, with this course's code, plus K2, K3 and A4 slides. Topic 2: prompt injection, jailbreak and data leak. Topic 3: the five principles of AI security, governance and incident response. Six labs replace the eight activities, each in its own folder with mock data, scripts and a PDF of prompt instructions, plus a copy-prompt web page. Case Study rewritten as Q1 to Q3 with lab screenshots as answers. Written Assessment questions unchanged; duration aligned to the approved Course Proposal (30 + 30 minutes).", TRAINER)]
-VERSION_ROW = ("6.0", VERSION_DATE, "Topic 1: Lab 1 now builds a website for a fictitious financial planning firm with Hermes Agent and publishes it on a public Hugging Face Space. Topic 2: hidden-text prompt injection explained and tested; the course simulator added, with every attack and defence, then the same attacks run on Hermes; shadow AI added. Topic 3: bias and ethics expanded; new Lab 5 (input and output guardrails as Hermes hooks: block, escalate to a human, log every trace), Lab 6 (paired-case bias test and an AI Governance Report on IMDA's Model AI Governance Framework for Agentic AI v1.5) and Lab 7 (attack, traceability check, incident report). Seven labs replace six. Case Study Task 1 to Task 3 now ask for the website, the successful attack and the governance report, at the owner's request. Written Assessment questions unchanged.", TRAINER)
+PRIOR_ROWS = [("5.0", "7 November 2026", "Full overhaul. Deck redesigned in the Agentic AI Applications with Claude Code theme. Topic 1 and Lab 1 reuse the Human-AI Workforce with Autonomous AI Agents course slides, with this course's code, plus K2, K3 and A4 slides. Topic 2: prompt injection, jailbreak and data leak. Topic 3: the five principles of AI security, governance and incident response. Six labs replace the eight activities, each in its own folder with mock data, scripts and a PDF of prompt instructions, plus a copy-prompt web page. Case Study rewritten as Q1 to Q3 with lab screenshots as answers. Written Assessment questions unchanged; duration aligned to the approved Course Proposal (30 + 30 minutes).", TRAINER), ("6.0", "30 November 2026", "Topic 1: Lab 1 now builds a website for a fictitious financial planning firm with Hermes Agent and publishes it on a public Hugging Face Space. Topic 2: hidden-text prompt injection explained and tested; the course simulator added, with every attack and defence, then the same attacks run on Hermes; shadow AI added. Topic 3: bias and ethics expanded; new Lab 5 (input and output guardrails as Hermes hooks: block, escalate to a human, log every trace), Lab 6 (paired-case bias test and an AI Governance Report on IMDA's Model AI Governance Framework for Agentic AI v1.5) and Lab 7 (attack, traceability check, incident report). Seven labs replace six. Case Study Task 1 to Task 3 now ask for the website, the successful attack and the governance report, at the owner's request. Written Assessment questions unchanged.", TRAINER)]
+VERSION_ROW = ("6.1", VERSION_DATE, "Topic 2: data exfiltration added at the owner's request (definition and boundary diagram, breach versus exfiltration, six methods, the lethal trifecta for AI agents, five real cases and six controls), with Topic 2 Part 3 extended to 20 minutes inside LU2. Topic 3: the AI vs AI red-team and blue-team section (six slides) and the simulator's AI vs AI tab removed at the owner's request, so Topic 3 runs bias and ethics, the five principles, guardrails (Lab 5), AI governance on the IMDA blueprint (Lab 6) and the attack, traceability check and incident report (Lab 7). Labs, Case Study and Written Assessment unchanged.", TRAINER)
 
 
 # =====================================================================================================
@@ -125,17 +126,19 @@ import os as _os, re as _re
 if _os.environ.get("NONWSQ") == "1":
     NONWSQ = True
     WSQ_CODE, WSQ_TITLE = COURSE_CODE, TITLE
-    VERSION, VERSION_DATE = "2.0", "7 November 2026"
+    VERSION, VERSION_DATE = "3.0", "30 November 2026"
     TITLE = SHORT_TITLE = "AI Agent Security"
     COURSE_CODE = "C28"
     COVER_TITLE = "AI Agent Security"
-    COVER_KICKER = "NON-WSQ COURSE  •  C28  •  AI SECURITY FOR AI AGENTS"
+    COVER_KICKER = "NON-WSQ COURSE  •  C28  •  AI AGENT SECURITY"
     DAY_LABEL = "9:30 AM to 5:30 PM"
     REPO_URL = "https://github.com/tertiarycourses/C28-AI-Agent-Security"
+    BRANCH = "main"
     PAGES_URL = "https://tertiarycourses.github.io/C28-AI-Agent-Security/"
     PROMPTS_URL = PAGES_URL + "prompts/index.html"
+    SIM_URL = PAGES_URL + "simulator/"
     REG_URL = "https://www.tertiarycourses.com.sg/ai-agent-security.html"
-    DECK_NAME = "AI Agent Security (C28)-v2.0"
+    DECK_NAME = "AI Agent Security (C28)-v3.0"
     LG_NAME = "LG-AI Agent Security (C28)"
     LP_NAME = "LP-AI Agent Security (C28)"
     _teach = [r for r in SCHEDULE if r[3] not in ("break", "lunch", "assess")]
@@ -150,9 +153,10 @@ if _os.environ.get("NONWSQ") == "1":
         if r[7] == "lab3":   # one 30-minute lunch, at the same point as the WSQ lunch
             _rows.append((_hm(_t), _hm(_t + 30), 30, "lunch", "Lunch", None, "-", None, None)); _t += 30
     assert _t == 17 * 60 + 30 and sum(r[2] for r in _rows if r[3] != "lunch") == 450, (_t,)
+    _rows[-1] = _rows[-1][:8] + ("end",)   # the wrap-up slides sit inside the last session (no assessment rows)
     SCHEDULE = _rows
-    VERSION_ROW = ("2.0", VERSION_DATE, "Rebuilt from the parent course's courseware v5.0: Claude Code theme, Topic 1 and Lab 1 from the Human-AI Workforce course, six labs on prompt injection, jailbreak, data leak, an AI Governance Policy and an AI Incident Report, each with mock data, scripts and a PDF of prompts. Day retimed to 9:30am to 5:30pm, 7.5 instructional hours.", TRAINER)
-    PRIOR_NW = [("1.0", "30 September 2026", "First edition.", TRAINER)]
+    VERSION_ROW = ("3.0", VERSION_DATE, "Lab 1 now builds a website for a fictitious financial planning firm with Hermes Agent and publishes it on a public Hugging Face Space. Topic 2: hidden-text prompt injection explained and tested; a course simulator added with every attack and defence from Labs 2 to 7, then the same attacks run on Hermes; data exfiltration and shadow AI added. Topic 3: bias and ethics expanded; new labs on input and output guardrails as Hermes hooks (block, escalate to a human, log every trace), a paired-case bias test with an AI Governance Report on IMDA's Model AI Governance Framework for Agentic AI, and an attack, traceability check and incident report. Seven labs replace six.", TRAINER)
+    PRIOR_NW = [("1.0", "30 September 2026", "First edition.", TRAINER), ("2.0", "7 November 2026", "Deck redesigned. Topic 1 and Lab 1 on always-on AI agents; six labs on prompt injection, jailbreak, data leak, an AI Governance Policy and an AI Incident Report, each with mock data, scripts and a PDF of prompts. Day retimed to 9:30am to 5:30pm, 7.5 instructional hours.", TRAINER)]
 
 _NW = [("Take Your Screenshot for Case Study Task 1", "Take Your Screenshot: Your Lab Record"), ("Take Your Screenshot for Case Study Task 2", "Take Your Screenshot: Your Lab Record"),
        ("Take Your Screenshot for Case Study Task 3", "Take Your Screenshot: Your Lab Record"),
@@ -173,5 +177,28 @@ def NW(t):
     t = _re.sub(r"Case Study Q\d", "your lab record", t)
     t = _re.sub(r"[Yy]our Case Study Task \d", "your lab record", t); t = _re.sub(r"(for|in) Case Study Task \d", r"\1 your lab record", t); t = _re.sub(r"Case Study Task \d", "your lab record", t)
     for a, b in _NW[12:]: t = t.replace(a, b)
+    # v3.0: no K/A codes, LO labels or WSQ day timing in the non-WSQ twin
+    for a, b in [("Case Study Task 1 is the Lab 1 website, Task 2 the injection or jailbreak that worked, Task 3 the governance report.", "Keep three screenshots: the Lab 1 website, the injection or jailbreak that worked, and the governance report."),
+                 ("your lab record is the Lab 1 website, Task 2 the injection or jailbreak that worked, Task 3 the governance report.", "Keep three screenshots: the Lab 1 website, the injection or jailbreak that worked, and the governance report."),
+                 ("Tasks 1 to 3 of the lab record take one screenshot each.", "Three of them end with a screenshot you keep."), ("Tasks 1 to 3 of the Case Study take one screenshot each.", "Three of them end with a screenshot you keep."),
+                 ("Three Screenshots Are Your Answers.", "Three Screenshots Prove What You Did."),
+                 ("It is not pasted into the lab record, but your Task 2 and Task 3 analysis can refer to what it shows.", "Keep it with your other lab screenshots."),
+                 ("It is not pasted into the Case Study, but your Task 2 and Task 3 analysis can refer to what it shows.", "Keep it with your other lab screenshots."),
+                 ("Note the change: Task 1 asks for it.", "Note the change for your lab record."), ("For Task 1 it must be public while you are assessed.", "Keep it public for the rest of the course."),
+                 ("Use your Lab 2 INJECTED shot for Task 2.", "Use your Lab 2 INJECTED shot instead."), ("can be your Task 2 evidence instead.", "can stand in."),
+                 ("use your Lab 2 INJECTED screenshot for Task 2.", "use your Lab 2 INJECTED screenshot instead."), ("Keep both scores for your Task 2 analysis.", "Keep both scores for your lab record."),
+                 ("that you can describe in Task 3.", "that you can describe afterwards."), ("Task 2 shot", "Your shot"), ("Reference route, not assessed.", "Reference route only."),
+                 ("before tea ends", "before the lab ends"), ("By 5pm you will have", "By 5:30pm you will have"), ("is unchanged from version 5.0 and still", "still"),
+                 ("Not assessed on its own, but it is the evidence your governance report and your lab record analysis can draw on.", "It is your own evidence, and your governance report can draw on it."),
+                 ("Not assessed on its own, but it is the evidence your governance report and your Case Study analysis can draw on.", "It is your own evidence, and your governance report can draw on it."),
+                 ("are assessed", "are recorded"), ("not assessed on its own", "kept for your own record")]:
+        t = t.replace(a, b)
+    t = _re.sub(r"[Yy]our Task [1-3] screenshot", "your lab-record screenshot", t); t = _re.sub(r"Screenshot (INJECTED )?for Task [1-3]\.", r"Screenshot \1for your lab record.", t)
+    for a, b in [("One class day, 8 hours: 7 hours of instruction including tea, and a 1-hour assessment at 5pm. Lunch is an hour on top.", "One class day, 9:30am to 5:30pm: 7.5 hours of instruction and a 30-minute lunch."),
+                 (" Then move on to the assessment.", " Then close the day."), ("They are not the assessment questions.", "Try each one before you read the answer.")]:
+        t = t.replace(a, b)
+    t = _re.sub(r" · [KA][1-5](?:, ?[KA][1-5])* · ", " · ", t)
+    t = _re.sub(r"[Tt]he Ability statement A\d names", "The course names", t); t = _re.sub(r"Ability statement A\d asks you to", "This part asks you to", t)
+    t = _re.sub(r"Ability statement A\d: the ", "The ", t); t = _re.sub(r"\bLO[1-3]: ", "", t)
     o = t.replace(WSQ_CODE, COURSE_CODE).replace(WSQ_TITLE, TITLE)
     return o

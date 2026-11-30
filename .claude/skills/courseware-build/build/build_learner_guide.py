@@ -129,9 +129,9 @@ def lab(n):
 H("Topic 1: " + C.TOPICS[0]["title"]); (None if C.NONWSQ else P("Learning Unit LU1 Generative AI Fundamentals · LO1 · K2, K3, A4", italic=True))
 concepts("How We Got Here, and How It Works", "t1", "t1cases"); concepts("Where You See It Today", "t1cases", "lab1"); lab(1)
 H("Topic 2: " + C.TOPICS[1]["title"]); (None if C.NONWSQ else P("Learning Unit LU2 Prompt Engineering · LO2 · K1, K4, A3, A5", italic=True))
-concepts("Prompt Engineering, Data Quality, Prompt Injection and Hidden Text", "t2", "lab2"); lab(2); concepts("Jailbreak", "t2jb", "lab3"); lab(3); concepts("Data Leak, Shadow AI and the PDPA", "t2leak", "lab4"); lab(4)
+concepts("Prompt Engineering, Data Quality, Prompt Injection and Hidden Text", "t2", "lab2"); lab(2); concepts("Jailbreak", "t2jb", "lab3"); lab(3); concepts("Data Leak, Data Exfiltration, Shadow AI and the PDPA", "t2leak", "lab4"); lab(4)
 H("Topic 3: " + C.TOPICS[2]["title"]); (None if C.NONWSQ else P("Learning Unit LU3 Ethical Considerations · LO3 · K5, A1, A2", italic=True))
-concepts("AI vs AI; How a Model Works; Limits, Bias and Ethics", "t3", "t3five"); concepts("The Five Principles of AI Security", "t3five", "t3guard"); concepts("Guardrails: Block, Escalate, Trace", "t3guard", "lab5"); lab(5)
+concepts("How a Model Works; Limits, Bias and Ethics", "t3", "t3five"); concepts("The Five Principles of AI Security", "t3five", "t3guard"); concepts("Guardrails: Block, Escalate, Trace", "t3guard", "lab5"); lab(5)
 concepts("AI Governance on the IMDA Blueprint", "t3tea", "lab6"); lab(6); concepts("When It Happens Anyway: Incident Response and Traceability", "t3inc", "lab7"); lab(7)
 
 H("Worked Example: Reading One Trace")

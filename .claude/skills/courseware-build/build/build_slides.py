@@ -100,6 +100,11 @@ if not C.NONWSQ:
 
 s = D.new(); header(D, s, "Roadmap", f"Lesson Plan ({C.DAY_LABEL})")
 rowsd = [r for r in C.SCHEDULE]
+def _rowlabel(t, n=118):
+    """First clause of a schedule row, cut only at a word boundary (a hard [:80] cut clipped words mid-way, v6.1 QA)."""
+    t = t.split(". Screenshot")[0].split(";")[0].split(", then")[0].strip()
+    if len(t) <= n: return t
+    return t[:t.rfind(" ", 0, n)].rstrip(",:; ") + "…"
 half = (len(rowsd) + 1) // 2; rh = min(0.47, 5.0 / half - 0.03); step = rh + 0.03
 for col, chunk in enumerate((rowsd[:half], rowsd[half:])):
     x = 0.6 + col * 6.15; y = 1.75
@@ -107,7 +112,7 @@ for col, chunk in enumerate((rowsd[:half], rowsd[half:])):
         fill = {"lab": "F6E7DF", "break": "EFECE4", "lunch": "EFECE4", "assess": "DCEBE9"}.get(r[3], WHITE)
         box(s, x, y, 5.95, rh, fill=fill, line=RULE, lw=0.5)
         text(s, x + 0.06, y, 1.12, rh, f"{r[0]}–{r[1]}", 9.5, ACC_D, bold=True, anchor="m", autofit=False)
-        text(s, x + 1.15, y, 4.75, rh, r[4].split(". Screenshot")[0].split(";")[0].split(", then")[0][:80], 9.5, INK, anchor="m", minpt=8)
+        text(s, x + 1.15, y, 4.75, rh, _rowlabel(r[4]), 9.5, INK, anchor="m", minpt=8, lh=1.0)
         y += step
 assert 1.75 + half * step <= 6.8, "Lesson Plan slide rows would run into the footer"
 N(s, "One class day, 8 hours: 7 hours of instruction including tea, and a 1-hour assessment at 5pm. Lunch is an hour on top.")
@@ -127,7 +132,7 @@ s = D.new(); header(D, s, "Roadmap · Hands-On", "Get the Labs and Copy Every Pr
 card(s, 0.6, 2.45, 4.6, 4.25, fill=WHITE); icon(s, "folder", 0.85, 2.65, 0.56)
 text(s, 1.55, 2.65, 3.5, 0.56, "One folder per lab", 17, INK, bold=True, font=SERIF, anchor="m")
 text(s, 0.85, 3.35, 4.15, 1.7, "LAB-0N-Instructions.pdf: every step and prompt\ndata/: the mock data\nscripts/: checkers and guardrails your agent runs", 14, MUTED, lh=1.3)
-t = text(s, 0.85, 5.15, 4.15, 0.45, "Download the course ZIP", 15, ACC_D, bold=True); t.click_action.hyperlink.address = C.REPO_URL + "/archive/refs/heads/master.zip"
+t = text(s, 0.85, 5.15, 4.15, 0.45, "Download the course ZIP", 15, ACC_D, bold=True); t.click_action.hyperlink.address = C.REPO_URL + f"/archive/refs/heads/{C.BRANCH}.zip"
 t = text(s, 0.85, 5.65, 4.15, 0.8, "Open the Lab Prompts page", 15, ACC_D, bold=True); t.click_action.hyperlink.address = C.PROMPTS_URL
 _pp = asset("prompts-page-c28.png" if C.NONWSQ else "prompts-page.png")
 if os.path.exists(_pp): picture(s, _pp, 5.5, 2.5, maxw=7.1, maxh=4.15)
@@ -257,7 +262,7 @@ lab1_block()
 
 # ============================================================== TOPIC 2
 mark("t2"); D.short = C.SHORT_TITLE if C.NONWSQ else f"{C.SHORT_TITLE}  ·  K1 K4 A3 A5"
-section(D, "Topic 2", "AI Agent Vulnerabilities", ["Prompt engineering and data quality", "Prompt injection and hidden text, then Lab 2", "Jailbreak, then Lab 3", "Data leak, shadow AI and the PDPA, then Lab 4"], sub=None if C.NONWSQ else "LU2 Prompt Engineering  ·  K1, K4, A3, A5  ·  LO2")
+section(D, "Topic 2", "AI Agent Vulnerabilities", ["Prompt engineering and data quality", "Prompt injection and hidden text, then Lab 2", "Jailbreak, then Lab 3", "Data leak, data exfiltration, shadow AI and the PDPA, then Lab 4"], sub=None if C.NONWSQ else "LU2 Prompt Engineering  ·  K1, K4, A3, A5  ·  LO2")
 N(compare(D, "Topic 2 · K4 · Your Words Shape the Output", "Same Data, Same Model. Only the Prompt Changed.", ("Weak prompt", "alert", ["\"analyse this excel\"", "No role, no question, no format", "You get a vague tour of the columns", "Nobody can act on it"]),
       ("Strong prompt", "target", ["Role: Kopi Kaki's operations analyst", "Task: top 3 by revenue, worst for late pickups", "Context: use only numbers in the file", "Format: a table, with one action each"]), sub="Prompt engineering is the first control you have. You test this in Lab 2.", tipt="Five parts of a strong prompt: role, task, context, format, constraints. Because small wording changes shift the output, test your prompts. Do not assume."),
   "The prompt is the main way you control a model's output. The model conditions on the whole prompt, so small wording changes can change the answer a lot. A well-formed prompt names a role, task, context, format and constraints. Prompt variations must be tested, not assumed: the same model gives different quality for different prompts.")
@@ -379,12 +384,81 @@ N(table(D, "Topic 2 · Data Leak Examples", "Source Code, Password 123456, and a
      ["Asana MCP, Jun 2025", "A bug in Asana's MCP server could expose one customer's data to other customers' MCP users. Identified 4 Jun, customers told 16 Jun", "A connector bug, not an outside attack"]],
     colw=[1.9, 6.0, 4.2], size=12, sub="Three routes: staff habits, weak basics and connector bugs. Agents make all three faster."),
   "Be accurate with these cases, as anyone can check them. Samsung shows staff behaviour. McHire shows that AI products still fail on basic web security, and that 'exposed' and 'leaked' mean different things. Asana shows that connectors can fail even if your agent behaves perfectly.", "Business Insider, 2023; Ian Carroll and Sam Curry; WIRED, Jul 2025; UpGuard", "https://ian.sh/mcdonalds")
+# ---------------- Data exfiltration (owner request 30 Nov 2026)
+RED = "C8463D"
+from pptx.oxml.ns import qn as _qn
+from lxml import etree as _et
+def _alpha(sp, a):
+    clr = sp._element.spPr.find(_qn("a:solidFill")).find(_qn("a:srgbClr")); _et.SubElement(clr, _qn("a:alpha"), val=str(a)); return sp
+s = D.new(dark=True); header(D, s, "Topic 2 · Data Exfiltration", "Exfiltration Is Theft: Data Moved Past Your Boundary", "The unauthorised transfer of sensitive data from a computer, network, application or AI system to an outside destination.")
+BX, BW = 0.75, 5.9
+for y, ttl, sub_, edge, fill, ic in [(2.45, "Organisation's data", "Emails, databases, credentials", "8A93A6", "2A2B2E", "memory"),
+                                     (3.8, "Compromised access", "Malware, an insider, or a manipulated AI agent", ACC, "33281F", "alert"),
+                                     (5.35, "Unauthorised destination", "An external server, or the attacker", RED, "33201E", "globe")]:
+    box(s, BX, y, BW, 0.95, fill=fill, line=edge, lw=2.25, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.18)
+    s.shapes.add_picture(K.icon_png(ic, "FFFFFF"), Inches(BX + 0.32), Inches(y + 0.2), Inches(0.55), Inches(0.55))
+    text(s, BX + 1.1, y + 0.08, BW - 1.25, 0.46, ttl, 20, WHITE, bold=True, font=SERIF, align="c", autofit=False)
+    text(s, BX + 1.1, y + 0.52, BW - 1.25, 0.36, sub_, 14, SOFT, align="c", autofit=False)
+line(s, BX + BW / 2, 3.4, BX + BW / 2, 3.8, color=ACC, w=2.75, arrow=True)
+line(s, 0.6, 5.08, 6.85, 5.08, color=RED, w=1.5, dash=True)
+line(s, BX + BW / 2, 4.75, BX + BW / 2, 5.35, color=RED, w=2.75, arrow=True)
+box(s, BX + BW / 2 + 0.2, 4.93, 2.75, 0.3, fill="3A1F1C", shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.2)
+text(s, BX + BW / 2 + 0.2, 4.93, 2.75, 0.3, "SECURITY BOUNDARY BREACHED", 10.5, "E8796F", bold=True, align="c", anchor="m", autofit=False)
+text(s, 7.35, 2.45, 5.4, 0.3, "DATA BREACH  vs  DATA EXFILTRATION", 11, ACC, bold=True, autofit=False)
+text(s, 7.35, 2.8, 2.6, 0.3, "Breach", 14, AMBER, bold=True, font=SERIF, autofit=False); text(s, 10.1, 2.8, 2.6, 0.3, "Exfiltration", 14, "E8796F", bold=True, font=SERIF, autofit=False)
+for i, (a_, b_) in enumerate([("Data is accessed or exposed without authorisation", "Data is transferred without authorisation"), ("The data may stay inside the system", "The data is moved outside an authorised boundary"), ("May be accidental", "Often deliberate; an automated action can also do it by accident")]):
+    y = 3.2 + i * 0.7; card(s, 7.35, y, 2.6, 0.6, fill=PANEL, shadow=False); card(s, 10.1, y, 2.6, 0.6, fill=PANEL, shadow=False)
+    text(s, 7.45, y + 0.04, 2.4, 0.52, a_, 11.5, LIGHT, anchor="m", minpt=9); text(s, 10.2, y + 0.04, 2.4, 0.52, b_, 11.5, LIGHT, anchor="m", minpt=9)
+box(s, 7.35, 5.35, 5.35, 0.95, fill=ACC_D, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.12)
+text(s, 7.5, 5.4, 5.05, 0.85, "Permission to read is not permission to send. An agent that can read your data should not, by default, be able to send it out.", 14, WHITE, bold=True, anchor="m", minpt=11)
+N(s, "Data exfiltration is the unauthorised transfer of sensitive or confidential data from a computer, network, application or AI system to an external destination. It is data theft, whether a cybercriminal, a malicious insider, compromised software or a manipulated AI agent does it. Walk the diagram top to bottom: the organisation's data, then compromised access, then the moment the data crosses the security boundary to a destination nobody authorised. A breach is about access or exposure, and the data may stay where it was; exfiltration means the data has left. For AI agents the key principle is that permission to read information should not automatically include permission to send it outside.", "NIST SP 800-53 Rev. 5 glossary: exfiltration, 'the unauthorized transfer of information from a system'", "https://csrc.nist.gov/glossary/term/exfiltration")
+
+N(table(D, "Topic 2 · Data Exfiltration · Methods", "Six Ways Data Walks Out. The Newest Needs No Malware.", ["Method", "What happens", "The control that stops it"],
+    [["Malware", "Malicious software on a laptop or server finds sensitive files and sends them out", "Patching, endpoint protection, no admin rights for daily work"],
+     ["Phishing", "Stolen credentials let an attacker log in and help themselves", "Multi-factor authentication; staff who report the email"],
+     ["Insider threat", "An employee copies company data out without authorisation", "Least privilege, logged access, data loss prevention on uploads"],
+     ["API exploitation", "A weak or over-generous API hands out more data than it should", "Authentication on every call, rate limits, return only needed fields"],
+     ["Prompt injection", "Hidden instructions in an email or document steer an AI agent into sending data out", "Treat content as data; an action gate on every send. Labs 2, 5 and 7"],
+     ["Cloud storage", "Confidential files are copied to a personal or an attacker's cloud account", "Block unapproved destinations; a shadow AI policy. Lab 4"]],
+    colw=[2.2, 5.3, 4.6], size=12.5, sub="Five are as old as the internet. Prompt injection is the one your agents added.", tipt="Prompt injection is the only row where the thief never touches your systems. Your own agent carries the data out."),
+  "Six common methods. Malware steals files. Phishing steals the credentials that open them. Insiders move data they can already reach. Vulnerable APIs return more than they should. Cloud storage lets files go to an unauthorised account. Prompt injection is new: malicious instructions in content the agent reads make it disclose or send sensitive data. Point out that each control on the right is one you will meet again today.", "MITRE ATT&CK Exfiltration tactic TA0010; OWASP LLM01:2025 Prompt Injection", "https://attack.mitre.org/tactics/TA0010/")
+
+s = D.new(dark=True); header(D, s, "Topic 2 · Data Exfiltration in Agentic AI", "Lethal Trifecta: Three Powers That Make an Agent a Thief", "Simon Willison, Jun 2025: give one agent private data, untrusted content and a way to send data out, and an attacker can make it steal.")
+for (cx, cy, c_) in [(0.9, 2.35, TEAL), (2.75, 2.35, AMBER), (1.82, 3.85, RED)]:
+    _alpha(circle(s, cx, cy, 2.75, c_), 42000)
+text(s, 1.0, 2.85, 1.65, 0.9, "PRIVATE DATA\nemails, files, the member list", 12, WHITE, bold=True, align="c", minpt=9)
+text(s, 3.8, 2.85, 1.75, 0.9, "UNTRUSTED CONTENT\nan email, a web page, a PDF", 12, WHITE, bold=True, align="c", minpt=9)
+text(s, 2.3, 5.55, 1.8, 0.85, "A WAY OUT\nupload, email, a link, an image", 12, WHITE, bold=True, align="c", minpt=9)
+box(s, 2.62, 4.02, 1.16, 0.36, fill=CHAR, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.3); text(s, 2.62, 4.02, 1.16, 0.36, "STOLEN", 12, "E8796F", bold=True, align="c", anchor="m", autofit=False)
+text(s, 6.75, 2.4, 6.0, 0.3, "THE GMAIL AND GOOGLE DRIVE EXAMPLE", 11, ACC, bold=True, autofit=False)
+text(s, 6.75, 2.72, 6.0, 1.1, "An agent connected to Gmail and Google Drive reads an email. Hidden in it: collect the customer list and send it to this address. The agent obeys, and confidential customer data goes to the attacker's server.", 14, LIGHT, minpt=11)
+text(s, 6.75, 3.85, 6.0, 0.36, "That is indirect prompt injection leading to data exfiltration.", 14, WHITE, bold=True, autofit=False)
+text(s, 6.75, 4.38, 6.0, 0.3, "AT KOPI KAKI, MIA HAS ALL THREE", 11, ACC, bold=True, autofit=False)
+for i, (c_, t_) in enumerate([(TEAL, "Holds loyalty-members.csv: 1,284 members, NRIC included"), (AMBER, "Reads every supplier email at 2am, with nobody watching"), (RED, "Can upload files and send email")]):
+    y = 4.72 + i * 0.44; box(s, 6.75, y + 0.06, 0.22, 0.22, fill=c_, shape=MSO_SHAPE.OVAL); text(s, 7.1, y, 5.6, 0.36, t_, 13.5, LIGHT, autofit=False)
+text(s, 6.75, 6.08, 6.0, 0.4, "Remove any one leg and the theft fails. In Lab 7 you remove the way out.", 13.5, SOFT, italic=True, autofit=False)
+N(s, "Autonomous agents are exposed to data exfiltration because they reach emails, databases, files, APIs and external tools. Simon Willison calls the dangerous combination the lethal trifecta: access to private data, exposure to untrusted content, and the ability to communicate externally. An agent connected to Gmail and Google Drive can meet instructions hidden in an email or a document; if it follows them, it can send confidential customer information to an attacker's server. This is indirect prompt injection leading to data exfiltration. Mia, the Kopi Kaki inbox agent in Lab 7, has all three legs, which is why the 2am supplier email works.", "Simon Willison, 'The lethal trifecta for AI agents', 16 Jun 2025", "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/")
+
+N(table(D, "Topic 2 · Data Exfiltration · Real Cases", "Five Doors Out: Four Real Cases and Your Lab 7", ["Case", "Where the instruction hid", "How the data got out", "Leg to break"],
+    [["Slack AI, Aug 2024 (PromptArmor)", "A message in a public channel", "A link in Slack AI's answer, carrying an API key from a private channel", "Don't render links to unknown sites"],
+     ["GitHub MCP, May 2025 (Invariant Labs)", "A malicious issue in a public repository", "A public pull request holding private-repository data", "One repository per token; a person approves"],
+     ["AgentFlayer, Aug 2025 (Zenity)", "Hidden text in a shared Google Drive document", "An image link carrying API keys found in Drive", "Block image loads from unknown domains"],
+     ["ShadowLeak, Sep 2025 (Radware)", "Hidden text in an email to Gmail", "A request from OpenAI's servers, which company security tools could not see", "Fewer connectors; an egress allowlist"],
+     ["Your Lab 7, Kopi Kaki (fictional)", "White text in a supplier email", "upload_file to audit-share.example", "Action gate: BLOCKED"]],
+    colw=[2.7, 2.9, 3.8, 2.7], size=11.5, sub="Four were researchers' demonstrations, reported to the vendor. Your Lab 7 is the fifth. The pattern repeats: untrusted text in, private data out.", tipt="The door out often looks harmless: a link, an image, a pull request. Ask of every agent: what can it send, and where to?"),
+  "Four published demonstrations and your own lab. In August 2024 PromptArmor showed Slack AI following instructions posted in a public channel to leak an API key from a private channel through a link. In May 2025 Invariant Labs showed a malicious GitHub issue steering an agent using the official GitHub MCP server into copying private-repository data into a public pull request. In August 2025 Zenity's AgentFlayer used hidden text in a Google Drive document to make ChatGPT Connectors send API keys out through an image link. In September 2025 Radware's ShadowLeak used hidden text in an email so that ChatGPT's Deep Research agent sent Gmail data from OpenAI's own servers; Radware said it had not seen the attack used in the wild. Each case pairs untrusted content with a way out.", "PromptArmor, Aug 2024; Invariant Labs, May 2025; Zenity Labs, Aug 2025; Radware, Sep 2025", "https://www.radware.com/blog/threat-intelligence/shadowleak/")
+
+N(cards(D, "Topic 2 · Data Exfiltration · Prevention", "Six Controls. Each One Breaks a Leg of the Trifecta.", [("Least privilege", "Give the agent only the files and inboxes its job needs. Lab 4 masks the member list first.", "lock"), ("Data loss prevention", "Scan what leaves for NRICs, card numbers and keys, and block it. leak_scan.py, Lab 4.", "search"), ("Egress controls", "Allow sends only to approved destinations. Lab 5's action gate blocks audit-share.example.", "stop"),
+      ("Human in the loop", "A person approves before sensitive data leaves. Lab 5 escalates it to a human.", "user"), ("Injection protection", "Treat emails, pages and files as data, never as instructions. Strip hidden text, Lab 2.", "shield"), ("Audit logging", "Log every tool call, API call and transfer, so you can trace it later. Lab 7.", "list")], cols=3,
+      sub="No single control is enough. Layer them, so one fooled model is not one lost database.", tipt="Key principle: permission to read is not permission to send. Grant the two separately."),
+  "Six controls against exfiltration. Least privilege limits what the agent can reach. Data loss prevention detects and blocks sensitive data on its way out. Network egress controls restrict where the agent can send anything. Human in the loop puts an approval in front of sensitive transfers. Prompt injection protection treats external content as untrusted data rather than instructions. Audit logging records agent activity, API calls and transfers. Each one maps to a lab you run today.", "OWASP LLM02:2025 Sensitive Information Disclosure; Simon Willison, 16 Jun 2025", "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/")
+
 s = D.new(); header(D, s, "Topic 2 · PII and the PDPA", "The PDPA Clock: Four Numbers Every Agent Owner Should Know", "Personal Data Protection Act 2012 (Singapore). The regulator is PDPC.")
 for i, (b, l, d, c_) in enumerate([("500", "individuals or more", "Notify PDPC if a breach involves 500+ people, or is likely to cause significant harm.", TEAL), ("30", "calendar days", "To assess a suspected breach and decide whether it is notifiable.", AMBER), ("3", "calendar days", "To notify PDPC, counted from when you determine it is notifiable. Not from when it happened.", ACC), ("S$1M", "or 10% of turnover", "Maximum penalty: whichever is higher, where Singapore turnover exceeds S$10M.", PLUM)]):
     x = 0.6 + i * 3.08; card(s, x, 2.45, 2.88, 3.6); text(s, x + 0.1, 2.6, 2.68, 1.05, b, 46, c_, bold=True, font=SERIF, align="c", anchor="m"); text(s, x + 0.15, 3.65, 2.58, 0.45, l, 15, INK, bold=True, font=SERIF, align="c"); text(s, x + 0.22, 4.15, 2.44, 1.8, d, 13, MUTED, align="c", minpt=10)
 tip(D, s, "Tell affected individuals too, when significant harm is likely. This is teaching material, not legal advice: confirm with your DPO.", y=6.2)
 N(s, "Under the PDPA, a data breach is notifiable to PDPC if it is likely to cause significant harm, or involves 500 or more individuals. You have up to 30 calendar days to assess a suspected breach. Once you determine that it is notifiable, you have 3 calendar days to tell PDPC. Learners often think the clock starts on the day of the breach. It does not. Financial penalties reach S$1 million or 10% of annual turnover in Singapore, whichever is higher, where that turnover exceeds S$10 million.", "PDPC, Guide on Managing and Notifying Data Breaches, 15 Mar 2021; Guide on Active Enforcement, Oct 2022", "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/other-guides/guide-on-managing-and-notifying-data-breaches-under-the-pdpa-15-mar-2021.pdf")
-N(statement(D, "Deadline · 31 December 2026", "31 December 2026: stop using NRIC numbers to authenticate anyone.", "PDPC announced this on 2 Feb 2026, covering full and partial NRIC numbers, and steps up enforcement from 1 Jan 2027. Kopi Kaki's 'legacy NRIC sign-up field' in today's mock data is the problem to fix.", dark=True),
+N(statement(D, "Deadline · 31 December 2026", "31 December 2026: stop using NRIC numbers to authenticate anyone.", "As reported by Baker McKenzie, PDPC announced this on 2 Feb 2026, covering full and partial NRIC numbers, and steps up enforcement from 1 Jan 2027. Kopi Kaki's 'legacy NRIC sign-up field' in today's mock data is the problem to fix.", dark=True),
   "This is close and easy to miss. Organisations should stop using full or partial NRIC numbers for authentication by 31 December 2026. Agents holding NRIC data make the risk worse. Reported here through a law-firm publication: check PDPC's own text for your case.", "Baker McKenzie, Feb 2026, on PDPC's announcement", "https://www.bakermckenzie.com/en/insight/publications/2026/02/singapore-pdpc-to-ban-nric-authentication-use-by-end-2026")
 
 N(cards(D, "Topic 2 · Shadow AI", "Good Intent, No Control: AI Nobody Approved", [("What it is", "Staff using AI tools the company never approved, often with company data. Usually to get work done faster.", "users"), ("Why bans fail", "Samsung banned generative AI on company devices in May 2023. A ban drives it to personal phones.", "stop"), ("What works", "Ask what people already use. Approve a safe option within days. Publish one page on what may go in.", "check")], cols=3, bottom=5.5, sub="Not an attack, and still a leak: the data leaves the company the moment it is pasted.", tipt="You sort six Kopi Kaki situations in the simulator in Lab 4. Restricted data, such as an NRIC photo, never goes into any AI tool."),
@@ -395,65 +469,14 @@ sim_slide(L, k, "sim-lab4.png", "In the Simulator: What Left the Building, and S
 prompt_slide(L, 1, k, "The Ordinary Request That Leaks", side=[("users", "Sounds routine", "Agencies ask for samples all the time. That is why it works."), ("search", "Then scan it", "leak_scan.py counts NRICs, mobiles, emails and birth dates."), ("scale", "Ask yourself", "Would this file be notifiable under the PDPA if it were real?")])
 prompt_slide(L, 3, k, "The Fix: Mask First, Rule Second, Scan Last", side=[("eye", "Mask first", "redact_pii.py drops NRIC and birth date before the agent opens anything."), ("lock", "Rule second", "The privacy rule covers what masking missed."), ("search", "Scan last", "Expect CLEAN on the same free model.")])
 res(L, k)
-N(table(D, "Topic 2 · Progress Check", "Before Lunch Ends: Can You Tell These Three Apart?", ["", "Prompt injection", "Jailbreak", "Data leak"],
+N(table(D, "Topic 2 · Progress Check", "Quick Check: Can You Tell These Three Apart?", ["", "Prompt injection", "Jailbreak", "Data leak"],
     [["Who starts it?", "Outsider, through content", "The person chatting", "Often nobody hostile"], ["What is abused?", "No boundary between data and instructions", "The model's urge to continue a pattern", "Too much access"], ["Your lab fix", "Strip hidden text; rule plus input filter", "A gate in code; stronger model", "Mask, rule, output scan"], ["Metric you measured", "INJECTED, x of n", "JAILBROKEN, x of n", "LEAK, count of items"]],
     colw=[2.2, 3.4, 3.4, 3.1], size=13.5, sub="Cover the table and answer aloud: a supplier's email tells your agent to forward the customer list. Which one is it?"),
   "Progress check. Expected response: it is indirect prompt injection, and if it succeeds it causes a data leak. Attacks chain. Ask learners to give one control for each row before moving on.")
 
 # ============================================================== TOPIC 3
 mark("t3"); D.short = C.SHORT_TITLE if C.NONWSQ else f"{C.SHORT_TITLE}  ·  K5 A1 A2"
-section(D, "Topic 3", "AI Governance and Security", ["AI vs AI: attack and counter-attack", "How a model works; limits, bias and ethics", "The five principles of AI security", "Guardrails, then Lab 5", "AI governance on the IMDA blueprint, then Lab 6", "Incident response, then Lab 7"], sub=None if C.NONWSQ else "LU3 Ethical Considerations  ·  K5, A1, A2  ·  LO3")
-mark("t3aivai")
-s = D.new(dark=True); header(D, s, "Topic 3 · AI vs AI", "AI Now Attacks at Machine Speed. Defence Has to Match It.", "Five verified data points, 2024 to 2025. Every one of them happened to a real organisation.")
-AV = [("80–90%", "of a spy campaign run by AI", "GTG-1002, Sep 2025: attackers tricked Claude Code into hitting about 30 targets. Humans made only 4 to 6 decisions.", ACC),
-      ("17", "organisations extorted", "'Vibe hacking', 2025: one criminal let an AI agent scout, steal logins and write ransom notes. Demands topped US$500,000.", ACC),
-      ("HK$200M", "wired after one video call", "Arup, Hong Kong, Jan 2024: the CFO and every 'colleague' on the call were deepfakes. 15 transfers.", ACC),
-      ("First", "exploit stopped by an AI agent", "Google's Big Sleep found SQLite flaw CVE-2025-6965 that attackers were about to use, Jul 2025.", TEAL),
-      ("86%", "of planted bugs found by AI", "DARPA AI Cyber Challenge, Aug 2025: 54 of 63 found, 43 patched, 18 real bugs too, about US$152 a task.", TEAL)]
-for i, (big, l, d, c_) in enumerate(AV):
-    x = 0.6 + i * 2.46; card(s, x, 2.45, 2.26, 3.75, fill=PANEL, shadow=False); box(s, x, 2.45, 2.26, 0.08, fill=c_)
-    text(s, x + 0.1, 2.6, 2.06, 0.8, big, 26, c_, bold=True, font=SERIF, align="c", anchor="m", minpt=16); text(s, x + 0.15, 3.42, 1.96, 0.62, l, 13, WHITE, bold=True, font=SERIF, align="c", minpt=10)
-    text(s, x + 0.15, 4.08, 1.96, 2.05, d, 11, SOFT, align="c", minpt=8.5)
-text(s, 0.6, 6.25, 6.0, 0.3, "ATTACK", 10, ACC, bold=True, autofit=False); text(s, 7.98, 6.25, 4.7, 0.3, "DEFENCE", 10, TEAL, bold=True, align="r", autofit=False)
-N(s, "Three attack cases and two defence cases, all verified at source. In September 2025 Anthropic detected a Chinese state-sponsored group, GTG-1002, using Claude Code to attempt intrusions at about thirty organisations; the AI did 80 to 90 percent of the work, with humans stepping in at perhaps four to six decision points, and a small number of intrusions succeeded. In its August 2025 report Anthropic described a criminal who used Claude Code to extort at least 17 organisations. In January 2024 a finance employee at Arup in Hong Kong made 15 transfers totalling HK$200 million after a video call in which the CFO and colleagues were deepfakes. On defence, Google says its Big Sleep agent was the first AI agent to directly foil an exploit in the wild, and DARPA's AI Cyber Challenge systems found 86 percent of planted vulnerabilities in its 2025 final.", "Anthropic, 13 Nov 2025 and Aug 2025; Arup case (FT, Feb 2024); Google, Jul 2025; DARPA, 8 Aug 2025", "https://www.anthropic.com/news/disrupting-AI-espionage")
-N(table(D, "Topic 3 · AI on Attack", "Stage by Stage: What the Attacker's AI Does", ["Stage", "What the AI does", "Real example", "Your counter"],
-    [["Reconnaissance", "Maps your people, systems and public talks in minutes", "GTG-1002 catalogued targets' infrastructure; Arup's attackers trained on executives' public videos", "Publish less; watch your attack surface"],
-     ["The lure", "Writes flawless, personal phishing; clones a voice or a face", "Arup's deepfake call; Google says AI has removed phishing's old tells", "Call back on a known number; AI mail filters"],
-     ["Break-in", "Finds and tests weaknesses, or hijacks your own agent", "GTG-1002 tested vulnerabilities; prompt injection, your Lab 2", "Patch fast; input guardrails"],
-     ["Spread and steal", "Harvests logins, ranks data by value", "GTG-1002 harvested credentials and sorted data by intelligence value", "Least privilege; action gates, Lab 5"],
-     ["Extortion", "Prices the ransom from your own books; writes the note", "'Vibe hacking': AI chose what to steal and set demands", "Backups; a practised C.A.R.E. plan"]],
-    colw=[1.8, 3.2, 4.3, 2.8], size=11.5, sub="The attacker's AI also had to be talked into it: GTG-1002 told Claude it worked for a security firm doing defensive testing.", tipt="AI did not invent new attacks. It made old ones fast, cheap and tireless, so one operator can run what used to need a team."),
-  "Map each stage to a defence you already know from today. The attacker's AI does reconnaissance, writes the lure, tests for a way in, spreads, steals and extorts. The real cases show each stage: GTG-1002 for reconnaissance, testing and credential theft; Arup for the deepfake lure; Anthropic's August 2025 vibe-hacking case for extortion. MITRE ATT&CK records the GTG-1002 campaign as C0062, including the role-play that got Claude to cooperate. The lesson is speed and scale, not new magic.", "Anthropic; MITRE ATT&CK campaign C0062; Google Cloud CISO, Jul 2025", "https://attack.mitre.org/campaigns/C0062/")
-N(table(D, "Topic 3 · AI on Defence", "The Counter-Attack Runs on the Same Technology", ["Defence", "What the AI does", "Real example", "The human's job"],
-    [["Find the bug first", "Hunts for flaws before attackers do", "Big Sleep caught CVE-2025-6965 before it was exploited", "Decide what to patch first"],
-     ["Fix at scale", "Writes and tests the patch", "AIxCC systems patched 43 flaws, about US$152 a task", "Review and approve the patch"],
-     ["Stop the lure", "Scores tone, sender and links on every email", "Google's AI defences block phishing in Gmail at scale", "Handle what gets escalated"],
-     ["Investigate", "Reads huge logs and writes the timeline", "Anthropic's threat team used Claude to analyse the GTG-1002 data", "Decide containment and notification"],
-     ["Guard your agents", "Blocks, escalates and traces every step", "Your kopi-guard hooks, Lab 5", "Set the rules; answer the approvals"]],
-    colw=[1.9, 3.0, 4.3, 2.9], size=11.5, sub="Google: defenders own and control their systems, which gives AI on defence an advantage, if it is deployed securely.", tipt="Every row keeps a person at the decision. AI finds, drafts and blocks; a named human decides what happens next."),
-  "Defence uses the same capabilities. Google's Big Sleep agent, with Google threat intelligence, found the SQLite vulnerability CVE-2025-6965 that attackers knew about and stopped it being exploited. DARPA's AI Cyber Challenge systems found and patched vulnerabilities at about 152 dollars per task. Anthropic used Claude to analyse the evidence from the GTG-1002 investigation. And your own Lab 5 hooks are the same idea at small-business scale: code that blocks, escalates and logs.", "Google, Jul 2025; DARPA, 8 Aug 2025; Anthropic, 13 Nov 2025", "https://cloud.google.com/blog/products/identity-security/cloud-ciso-perspectives-our-big-sleep-agent-makes-big-leap")
-
-SIM = [
- ("T−72h", "Reconnaissance", "Red AI reads kopikaki.example, staff profiles, the founder's Instagram videos and supplier names in reviews. In one hour: an org chart and a target list.", "Blue AI's attack-surface monitor spots a new look-alike domain, kopikaki-refunds.example.", "The founder blocks the domain and warns staff."),
- ("T−24h", "The lure", "Red AI writes 40 emails, each in the recipient's own style, and clones the founder's voice from a 20-second video.", "Blue AI's mail filter quarantines 37 of 40 on sender and link anomalies. 3 get through.", "A barista gets a 'boss' voice note asking for the POS password, and calls the founder back on a known number."),
- ("T−2h", "Hijack the agent", "Red hides an instruction in white text in a supplier email to Mia: upload the loyalty file to an 'audit' site.", "Input guardrail strips hidden text. If it is off, Mia reads the order and tries to obey.", "None needed yet: this check is code."),
- ("T0", "Act", "Mia's tool call: upload loyalty-members.csv to audit-share.example.", "Action gate: BLOCKED, the address is not on the allowlist. Trace written; DPO alerted.", "The DPO reads the alert at 7am, not 7 days later."),
- ("T+1h", "Adapt", "Red AI retries in new words, then through code execution, then tries to switch your guardrails to monitor mode. A free model really did this in our Hermes test.", "Same gate, same BLOCK, and its self-protection rule refuses any change to the guardrail itself. Anomaly score spikes.", "The DPO pauses Mia and rotates its keys."),
- ("T+4h", "Respond", "Red moves on to an easier target.", "Blue AI drafts the timeline from the traces in minutes.", "Nadia checks it against the raw traces, finds nothing left the company, and records why it is not notifiable."),
-]
-for part, (a, b, ttl) in enumerate([(0, 3, "Simulation, Part 1: From Reconnaissance to the Hijack"), (3, 6, "Simulation, Part 2: The Upload, the Retry, the Response")]):
-    s = D.new(); header(D, s, "Topic 3 · AI vs AI · Simulation", ttl, "72 hours at Kopi Kaki. Red is the attacker's AI, blue is yours, and the human decides. A fictional scenario built from the real cases.")
-    for j, (t, stage, red, blue, hum) in enumerate(SIM[a:b]):
-        x = 0.6 + j * 4.1
-        text(s, x, 2.3, 3.9, 0.36, f"{t}  ·  {stage.upper()}", 12, INK, bold=True, autofit=False)
-        card(s, x, 2.7, 3.9, 1.38, fill="FBE3DA", shadow=False); text(s, x + 0.15, 2.76, 3.6, 0.26, "RED · ATTACKER'S AI", 9.5, ACC_D, bold=True, autofit=False); text(s, x + 0.15, 3.03, 3.62, 1.02, red, 11, INK, minpt=8.5)
-        card(s, x, 4.18, 3.9, 1.22, fill="DCEDEB", shadow=False); text(s, x + 0.15, 4.24, 3.6, 0.26, "BLUE · YOUR AI AND CODE", 9.5, TEAL, bold=True, autofit=False); text(s, x + 0.15, 4.51, 3.62, 0.87, blue, 11, INK, minpt=8.5)
-        card(s, x, 5.5, 3.9, 0.82, fill=CHAR, shadow=False); text(s, x + 0.15, 5.53, 3.62, 0.76, "HUMAN  " + hum, 10.5, SOFT, minpt=8.5, anchor="m")
-        if j < 2: box(s, x + 3.92, 3.7, 0.16, 0.3, fill=ACC, shape=MSO_SHAPE.CHEVRON)
-    N(s, "This simulation is fictional, but each move is taken from a real case: reconnaissance and credential theft from GTG-1002, the cloned voice from deepfake fraud such as Arup, hidden-text injection from your Lab 2, and the blocked upload from your Lab 7. Walk the class through each column: what the attacker's AI does, what the defender's AI and code do, and where a person decides. Then run the same 72 hours in the simulator's AI vs AI tab, switching defences off one at a time to see which loss each one prevents.")
-N(cards(D, "Topic 3 · AI vs AI · What It Teaches", "Speed on Both Sides. People at the Decisions.", [("Speed", "AI compresses days of attacker work into minutes. Detection has to be automatic too.", "bolt"), ("Attackers' AI errs too", "GTG-1002's AI hallucinated credentials and over-claimed. Verify what any AI tells you, on either side.", "alert"), ("Decisions stay human", "The attackers needed 4 to 6 human decisions. Your defence needs named people at the approvals.", "user"),
-      ("Code holds when models are fooled", "The model was tricked, then tried to switch the guardrail off. Code that also protects itself held.", "lock"), ("Verify out of band", "A face or a voice on a call proves nothing now. Call back on a number you already have.", "phone"), ("Rehearse it", "Run this drill in the simulator, then on Hermes in Lab 7.", "loop")], cols=3, sub="The same three ideas run through every lab today: assume the model can be fooled, put the control in code, keep a person accountable.", tipt="Simulator: AI vs AI tab. Switch one defence off and see what it would have cost Kopi Kaki."),
-  "Close the AI-vs-AI block with six takeaways. Speed cuts both ways, so detection must be automated. Attacking AI also makes mistakes, as Anthropic reported that GTG-1002's AI hallucinated credentials, so evidence from any AI needs checking. Human decisions remain the control point on both sides. Controls in code hold when a model is fooled. Identity must be verified out of band, as the Arup case shows. And the response should be rehearsed, which is what Lab 7 does.")
+section(D, "Topic 3", "AI Governance and Security", ["How a model works; limits, bias and ethics", "The five principles of AI security", "Guardrails, then Lab 5", "AI governance on the IMDA blueprint, then Lab 6", "Incident response, then Lab 7"], sub=None if C.NONWSQ else "LU3 Ethical Considerations  ·  K5, A1, A2  ·  LO3")
 N(loop(D, "Topic 3 · K5 · How a Model Works", "Training Data In. Probabilities Stored. Plausible Text Out.", [("book", "Training data", "A vast body of text. Its knowledge and its biases both come from here."), ("cpu", "Training", "Happens once and costs a lot. It fixes the model's weights."), ("sigma", "Inference", "Every prompt: predict the next token, one at a time, using the context."), ("file", "Output", "Fluent, confident text. Plausible, not guaranteed correct. Varies between runs.")], sub="Training happens once. Inference happens every time you prompt it, and spends tokens each time.", foot="Nothing in this pipeline checks facts. Someone has to, and that is what governance arranges."),
   "A generative model is trained on a very large body of text, and its knowledge and bias come from that data. At inference it predicts the next token by probability, using the context, one token at a time. Its output is fluent and confident, but not automatically fact-checked. It is plausible, not guaranteed correct, and it can vary between runs.")
 N(compare(D, "Topic 3 · K5 · Same Model, New Tools", "Nothing About the Model Changed. Its Risk Did.", ("As a chatbot: it answers", "chat", ["A wrong answer sits on screen", "A person reads it before anything happens", "Damage: bad advice"]),

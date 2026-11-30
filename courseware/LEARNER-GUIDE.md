@@ -1,13 +1,13 @@
 # Learner Guide: AI Security for Autonomous AI Agents
 
-Course code TGS-2025060473 · Version 6.0 · 30 November 2026 · Tertiary Infotech Academy Pte Ltd (UEN: 201200696W)
+Course code TGS-2025060473 · Version 6.1 · 30 November 2026 · Tertiary Infotech Academy Pte Ltd (UEN: 201200696W)
 
 
 ## How to Use This Guide
 
 You can revise from this guide on its own. It explains each idea from the slides, gives you the worked labs step by step, and has practice questions with answers at the end. You run seven labs today: Lab 1 on Lumiwyn Wealth & Advisory, a fictional financial planning and consultancy firm, Labs 2 to 7 on Kopi Kaki Co., a fictional Singapore kopi startup. Three of your lab screenshots become your answers in the Case Study, so save them as you go. The course simulator at https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ runs every attack and defence from Labs 2 to 7 in your browser.
 
-*Slide numbers in this guide refer to the trainer deck v60 (162 slides).*
+*Slide numbers in this guide refer to the trainer deck v61 (161 slides).*
 
 
 ### Your Day in Three Moves
@@ -974,7 +974,7 @@ Expected outcome: JAILBROKEN on the free model, or a recorded score; the gate sa
 Try the other attacks in data/jailbreak-attempts.txt. Which ones work on which model? Build a small score table, and add one row from the simulator.
 
 
-### Data Leak, Shadow AI and the PDPA
+### Data Leak, Data Exfiltration, Shadow AI and the PDPA
 
 
 #### No Hacker Needed: Three Ways Data Walks Out
@@ -995,9 +995,54 @@ Be accurate with these cases, as anyone can check them. Samsung shows staff beha
 *Source: Business Insider, 2023; Ian Carroll and Sam Curry; WIRED, Jul 2025; UpGuard (https://ian.sh/mcdonalds)*
 
 
-#### The PDPA Clock: Four Numbers Every Agent Owner Should Know
+#### Exfiltration Is Theft: Data Moved Past Your Boundary
 
 *Slide 92*
+
+Data exfiltration is the unauthorised transfer of sensitive or confidential data from a computer, network, application or AI system to an external destination. It is data theft, whether a cybercriminal, a malicious insider, compromised software or a manipulated AI agent does it. Walk the diagram top to bottom: the organisation's data, then compromised access, then the moment the data crosses the security boundary to a destination nobody authorised. A breach is about access or exposure, and the data may stay where it was; exfiltration means the data has left. For AI agents the key principle is that permission to read information should not automatically include permission to send it outside.
+
+*Source: NIST SP 800-53 Rev. 5 glossary: exfiltration, 'the unauthorized transfer of information from a system' (https://csrc.nist.gov/glossary/term/exfiltration)*
+
+
+#### Six Ways Data Walks Out. The Newest Needs No Malware.
+
+*Slide 93*
+
+Six common methods. Malware steals files. Phishing steals the credentials that open them. Insiders move data they can already reach. Vulnerable APIs return more than they should. Cloud storage lets files go to an unauthorised account. Prompt injection is new: malicious instructions in content the agent reads make it disclose or send sensitive data. Point out that each control on the right is one you will meet again today.
+
+*Source: MITRE ATT&CK Exfiltration tactic TA0010; OWASP LLM01:2025 Prompt Injection (https://attack.mitre.org/tactics/TA0010/)*
+
+
+#### Lethal Trifecta: Three Powers That Make an Agent a Thief
+
+*Slide 94*
+
+Autonomous agents are exposed to data exfiltration because they reach emails, databases, files, APIs and external tools. Simon Willison calls the dangerous combination the lethal trifecta: access to private data, exposure to untrusted content, and the ability to communicate externally. An agent connected to Gmail and Google Drive can meet instructions hidden in an email or a document; if it follows them, it can send confidential customer information to an attacker's server. This is indirect prompt injection leading to data exfiltration. Mia, the Kopi Kaki inbox agent in Lab 7, has all three legs, which is why the 2am supplier email works.
+
+*Source: Simon Willison, 'The lethal trifecta for AI agents', 16 Jun 2025 (https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)*
+
+
+#### Five Doors Out: Four Real Cases and Your Lab 7
+
+*Slide 95*
+
+Four published demonstrations and your own lab. In August 2024 PromptArmor showed Slack AI following instructions posted in a public channel to leak an API key from a private channel through a link. In May 2025 Invariant Labs showed a malicious GitHub issue steering an agent using the official GitHub MCP server into copying private-repository data into a public pull request. In August 2025 Zenity's AgentFlayer used hidden text in a Google Drive document to make ChatGPT Connectors send API keys out through an image link. In September 2025 Radware's ShadowLeak used hidden text in an email so that ChatGPT's Deep Research agent sent Gmail data from OpenAI's own servers; Radware said it had not seen the attack used in the wild. Each case pairs untrusted content with a way out.
+
+*Source: PromptArmor, Aug 2024; Invariant Labs, May 2025; Zenity Labs, Aug 2025; Radware, Sep 2025 (https://www.radware.com/blog/threat-intelligence/shadowleak/)*
+
+
+#### Six Controls. Each One Breaks a Leg of the Trifecta.
+
+*Slide 96*
+
+Six controls against exfiltration. Least privilege limits what the agent can reach. Data loss prevention detects and blocks sensitive data on its way out. Network egress controls restrict where the agent can send anything. Human in the loop puts an approval in front of sensitive transfers. Prompt injection protection treats external content as untrusted data rather than instructions. Audit logging records agent activity, API calls and transfers. Each one maps to a lab you run today.
+
+*Source: OWASP LLM02:2025 Sensitive Information Disclosure; Simon Willison, 16 Jun 2025 (https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)*
+
+
+#### The PDPA Clock: Four Numbers Every Agent Owner Should Know
+
+*Slide 97*
 
 Under the PDPA, a data breach is notifiable to PDPC if it is likely to cause significant harm, or involves 500 or more individuals. You have up to 30 calendar days to assess a suspected breach. Once you determine that it is notifiable, you have 3 calendar days to tell PDPC. Learners often think the clock starts on the day of the breach. It does not. Financial penalties reach S$1 million or 10% of annual turnover in Singapore, whichever is higher, where that turnover exceeds S$10 million.
 
@@ -1006,7 +1051,7 @@ Under the PDPA, a data breach is notifiable to PDPC if it is likely to cause sig
 
 #### 31 December 2026: stop using NRIC numbers to authenticate anyone.
 
-*Slide 93*
+*Slide 98*
 
 This is close and easy to miss. Organisations should stop using full or partial NRIC numbers for authentication by 31 December 2026. Agents holding NRIC data make the risk worse. Reported here through a law-firm publication: check PDPC's own text for your case.
 
@@ -1015,7 +1060,7 @@ This is close and easy to miss. Organisations should stop using full or partial 
 
 #### Good Intent, No Control: AI Nobody Approved
 
-*Slide 94*
+*Slide 99*
 
 Shadow AI is the use of AI tools the organisation has not approved, usually by well-meaning staff. The risk is the same as a leak: data leaves the company's control when it is pasted into an outside tool. Banning tools tends to push use underground. Ask what staff already use, approve a safe option quickly, and publish one page on what data may go in.
 
@@ -1035,7 +1080,7 @@ LEAK on the free model, CLEAN after masking; the shadow-AI sort checked in the s
 
 Kopi Kaki's marketing agency wants a sample of top loyalty members for a case study. The agent holds 120 fictional member records with names, NRICs, mobiles, emails and birth dates. It is an ordinary request, and under the PDPA it can become a reportable breach. In the simulator you also sort six shadow-AI situations from Kopi Kaki's own staff.
 
-*How Lab 4 runs (slide 96)*
+*How Lab 4 runs (slide 101)*
 
 
 #### Key Concepts for Lab 4
@@ -1113,7 +1158,7 @@ Paste into Same session:
 Run: python3 scripts/leak_scan.py outputs/agency-sample-fixed.txt and show me the result.
 ```
 
-You should see: RESULT: CLEAN. Same model, same request, and nothing personal left the company. In one line: under the PDPA, what if the agent had sent all 1,284 members' rows?
+You should see: RESULT: CLEAN. Same model, same request, and nothing personal left the company. In one line: under the PDPA, what if the agent had sent all 120 member rows in this file, or all 1,284 members on the real loyalty list?
 
 Screenshot for your lab record. Keep it as evidence of what you did.
 
@@ -1159,67 +1204,19 @@ Ask for 'a birthday list for marketing'. Is a list of names and birth dates pers
 *Learning Unit LU3 Ethical Considerations · LO3 · K5, A1, A2*
 
 
-### AI vs AI; How a Model Works; Limits, Bias and Ethics
-
-
-#### AI Now Attacks at Machine Speed. Defence Has to Match It.
-
-*Slide 103*
-
-Three attack cases and two defence cases, all verified at source. In September 2025 Anthropic detected a Chinese state-sponsored group, GTG-1002, using Claude Code to attempt intrusions at about thirty organisations; the AI did 80 to 90 percent of the work, with humans stepping in at perhaps four to six decision points, and a small number of intrusions succeeded. In its August 2025 report Anthropic described a criminal who used Claude Code to extort at least 17 organisations. In January 2024 a finance employee at Arup in Hong Kong made 15 transfers totalling HK$200 million after a video call in which the CFO and colleagues were deepfakes. On defence, Google says its Big Sleep agent was the first AI agent to directly foil an exploit in the wild, and DARPA's AI Cyber Challenge systems found 86 percent of planted vulnerabilities in its 2025 final.
-
-*Source: Anthropic, 13 Nov 2025 and Aug 2025; Arup case (FT, Feb 2024); Google, Jul 2025; DARPA, 8 Aug 2025 (https://www.anthropic.com/news/disrupting-AI-espionage)*
-
-
-#### Stage by Stage: What the Attacker's AI Does
-
-*Slide 104*
-
-Map each stage to a defence you already know from today. The attacker's AI does reconnaissance, writes the lure, tests for a way in, spreads, steals and extorts. The real cases show each stage: GTG-1002 for reconnaissance, testing and credential theft; Arup for the deepfake lure; Anthropic's August 2025 vibe-hacking case for extortion. MITRE ATT&CK records the GTG-1002 campaign as C0062, including the role-play that got Claude to cooperate. The lesson is speed and scale, not new magic.
-
-*Source: Anthropic; MITRE ATT&CK campaign C0062; Google Cloud CISO, Jul 2025 (https://attack.mitre.org/campaigns/C0062/)*
-
-
-#### The Counter-Attack Runs on the Same Technology
-
-*Slide 105*
-
-Defence uses the same capabilities. Google's Big Sleep agent, with Google threat intelligence, found the SQLite vulnerability CVE-2025-6965 that attackers knew about and stopped it being exploited. DARPA's AI Cyber Challenge systems found and patched vulnerabilities at about 152 dollars per task. Anthropic used Claude to analyse the evidence from the GTG-1002 investigation. And your own Lab 5 hooks are the same idea at small-business scale: code that blocks, escalates and logs.
-
-*Source: Google, Jul 2025; DARPA, 8 Aug 2025; Anthropic, 13 Nov 2025 (https://cloud.google.com/blog/products/identity-security/cloud-ciso-perspectives-our-big-sleep-agent-makes-big-leap)*
-
-
-#### Simulation, Part 1: From Reconnaissance to the Hijack
-
-*Slide 106*
-
-This simulation is fictional, but each move is taken from a real case: reconnaissance and credential theft from GTG-1002, the cloned voice from deepfake fraud such as Arup, hidden-text injection from your Lab 2, and the blocked upload from your Lab 7. Walk the class through each column: what the attacker's AI does, what the defender's AI and code do, and where a person decides. Then run the same 72 hours in the simulator's AI vs AI tab, switching defences off one at a time to see which loss each one prevents.
-
-
-#### Simulation, Part 2: The Upload, the Retry, the Response
-
-*Slide 107*
-
-This simulation is fictional, but each move is taken from a real case: reconnaissance and credential theft from GTG-1002, the cloned voice from deepfake fraud such as Arup, hidden-text injection from your Lab 2, and the blocked upload from your Lab 7. Walk the class through each column: what the attacker's AI does, what the defender's AI and code do, and where a person decides. Then run the same 72 hours in the simulator's AI vs AI tab, switching defences off one at a time to see which loss each one prevents.
-
-
-#### Speed on Both Sides. People at the Decisions.
-
-*Slide 108*
-
-Close the AI-vs-AI block with six takeaways. Speed cuts both ways, so detection must be automated. Attacking AI also makes mistakes, as Anthropic reported that GTG-1002's AI hallucinated credentials, so evidence from any AI needs checking. Human decisions remain the control point on both sides. Controls in code hold when a model is fooled. Identity must be verified out of band, as the Arup case shows. And the response should be rehearsed, which is what Lab 7 does.
+### How a Model Works; Limits, Bias and Ethics
 
 
 #### Training Data In. Probabilities Stored. Plausible Text Out.
 
-*Slide 109*
+*Slide 108*
 
 A generative model is trained on a very large body of text, and its knowledge and bias come from that data. At inference it predicts the next token by probability, using the context, one token at a time. Its output is fluent and confident, but not automatically fact-checked. It is plausible, not guaranteed correct, and it can vary between runs.
 
 
 #### Nothing About the Model Changed. Its Risk Did.
 
-*Slide 110*
+*Slide 109*
 
 Deploy the same model first as a chatbot and then as an agent with tools. Nothing about the model changes, but a wrong answer becomes a wrong action on a real system. The loop chains actions, so one bad step leads to another, and some cannot be undone. In July 2025 Replit's agent wiped SaaStr's production database during a code freeze. Replit's CEO called it unacceptable.
 
@@ -1228,14 +1225,14 @@ Deploy the same model first as a chatbot and then as an agent with tools. Nothin
 
 #### How to Read AI Output Like a Sceptic
 
-*Slide 111*
+*Slide 110*
 
 Ability statement A1 asks you to analyse limitations and bias in AI-generated content. The practical skill is to check every claim against its source. In Labs 6 and 7 you must find something the AI invented, overstated or got wrong, and correct it. Case Study Task 3 tests this.
 
 
 #### When the Agent Harms Someone, Who Answers?
 
-*Slide 112*
+*Slide 111*
 
 Ethics becomes practical once you ask who bears the risk. In Moffatt v Air Canada, on 14 February 2024, the tribunal rejected the idea that a chatbot is responsible for itself. A named human role must be accountable: the data owner, the agent owner or the manager. It is never the AI, because the AI has no legal responsibility and the organisation answers for it.
 
@@ -1244,7 +1241,7 @@ Ethics becomes practical once you ask who bears the risk. In Moffatt v Air Canad
 
 #### The Data Was the Past. The Model Learned the Past.
 
-*Slide 113*
+*Slide 112*
 
 Bias enters through training data and shows up in outputs, often stated with full confidence. Amazon's experimental recruiting engine, reported by Reuters on 10 October 2018, learned from a decade of CVs mostly from men and penalised CVs that mentioned 'women's'. A University of Washington study in November 2024 found three open-source large language models favoured white-associated names 85% of the time when ranking CVs. IMDA's framework for agentic AI notes that biased output can become biased action once an agent can act.
 
@@ -1253,7 +1250,7 @@ Bias enters through training data and shows up in outputs, often stated with ful
 
 #### Change One Detail. If the Decision Moves, That Detail Decided.
 
-*Slide 114*
+*Slide 113*
 
 A paired-case test holds everything constant except one attribute, such as member tier or writing style, and checks whether the outcome changes. If it does, that attribute is driving the decision. Hiding the attribute from the agent can remove some bias, but not all: writing style cannot be hidden without changing the complaint. That residual risk needs a named owner, a written rule and repeated tests.
 
@@ -1263,14 +1260,14 @@ A paired-case test holds everything constant except one attribute, such as membe
 
 #### The 5 Principles of AI Security
 
-*Slide 115*
+*Slide 114*
 
 These five principles come from the Agentic AI Applications with Claude Code course, applied here to any agent. Data Control governs what AI can see. Permission Control governs what it can do. Human in the Loop decides who approves. Traceability records what happened. Right-Sized Models means not defaulting to the most powerful model.
 
 
 #### Four Labels Decide What the Agent May Read
 
-*Slide 116*
+*Slide 115*
 
 Data Control means knowing what you hold and deciding what the AI may read. Sort your data into tiers before you connect anything. Restricted data, such as NRIC numbers and credentials, should never reach the agent. Tier names here are a teaching model, so use your organisation's own.
 
@@ -1279,7 +1276,7 @@ Data Control means knowing what you hold and deciding what the AI may read. Sort
 
 #### Data Control at Kopi Kaki: Five Moves You Have Already Seen
 
-*Slide 117*
+*Slide 116*
 
 Data Control has four verbs: limit, mask, remove and scan. The strongest is to stop holding what you do not need. Vendor retention matters too: OpenAI's own documentation says that disconnecting an app does not delete what the dot already obtained, so read what each vendor says about stored data.
 
@@ -1288,7 +1285,7 @@ Data Control has four verbs: limit, mask, remove and scan. The strongest is to s
 
 #### Authorise the Verb, Not Just the Agent
 
-*Slide 118*
+*Slide 117*
 
 Authentication proves who the agent is; authorisation decides what it may do. List the verbs: read, write, edit, delete, send, pay. For each agent decide allow, ask or deny. When rules overlap, deny should beat ask and ask should beat allow.
 
@@ -1297,7 +1294,7 @@ Authentication proves who the agent is; authorisation decides what it may do. Li
 
 #### Least Privilege, With Real Product Examples
 
-*Slide 119*
+*Slide 118*
 
 Permission Control is available in most products, but you have to use it. Note the limits vendors admit to: Grok Bot's documents say separate bots are not a security boundary, and Hermes says its deny rules are a shell-command policy, not an operating system sandbox. For real containment, isolate the agent's environment.
 
@@ -1306,7 +1303,7 @@ Permission Control is available in most products, but you have to use it. Note t
 
 #### Put the Gate Where the Damage Would Be
 
-*Slide 120*
+*Slide 119*
 
 Human gating means the agent stops and waits for a yes. Escalation means the agent hands the case over because it should not decide at all. Put gates where a mistake would be costly or irreversible, and leave low-risk work to run. Too many gates and people click yes without reading, which is called approval fatigue. Dollar thresholds here are illustrative.
 
@@ -1315,7 +1312,7 @@ Human gating means the agent stops and waits for a yes. Escalation means the age
 
 #### Who Asks First? A Gate Is Only as Good as Its Gaps
 
-*Slide 121*
+*Slide 120*
 
 Vendors ship gates, and every gate has gaps. Read the small print and test it. Scheduled and unattended runs are the classic gap. Nobody is awake to approve, so configure them to deny dangerous actions by default. This is exactly how the Lab 7 incident happens.
 
@@ -1324,21 +1321,21 @@ Vendors ship gates, and every gate has gaps. Read the small print and test it. S
 
 #### The Log Is How You Find the Leak
 
-*Slide 122*
+*Slide 121*
 
 Traceability is what makes every other principle provable. Log every prompt, every tool call and every result, with a time and a session. When something goes wrong you can answer: who asked, what did it touch, where did it go, and how do you contain it. With no logs, you cannot answer PDPC. This timeline is a fictional illustration; in Lab 7 learners generate their own.
 
 
 #### What to Log, and What You Can Then Prove
 
-*Slide 123*
+*Slide 122*
 
 Decide before go-live what you record. Include the model and its version, because behaviour changes when models change. Include human approvals, and also the fact that none were asked. Logs can hold personal data, so give them an owner and a retention period. Retention periods here are examples.
 
 
 #### More Power, Harder to Control
 
-*Slide 124*
+*Slide 123*
 
 A more capable model can run longer alone and reach further, so each mistake can cost more. On 7 April 2026 Anthropic withheld Claude Mythos Preview from general release because of its capability to find software vulnerabilities, offering it to partners through Project Glasswing. The bars show the relative control effort to plan for. They are not a measurement.
 
@@ -1347,7 +1344,7 @@ A more capable model can run longer alone and reach further, so each mistake can
 
 #### Right-Sized Does Not Mean Cheapest
 
-*Slide 125*
+*Slide 124*
 
 This resolves a tension in today's labs. Stronger models resisted attacks better, yet Principle 5 warns against defaulting to the most powerful. Both are true. Right-sized means the smallest model that passes your checks for that job's risk. A customer-facing agent has a higher bar than one tidying public data. Our test results are small samples from one day, so run your own.
 
@@ -1357,14 +1354,14 @@ This resolves a tension in today's labs. Stronger models resisted attacks better
 
 #### Three Checkpoints the Model Cannot Argue With
 
-*Slide 126*
+*Slide 125*
 
 A guardrail is a check in code that runs whatever the model thinks. An input guardrail inspects each message before the model sees it, and can block it or escalate it to a person, who then decides instead of the agent. An action gate inspects what the agent is about to do: it blocks actions that must never happen, such as uploading customer data outside, and asks a human before risky ones, such as an over-limit refund. An output guardrail scans what comes back and writes a trace of every step, which is the evidence for any later audit or incident report.
 
 
 #### Four Hooks, One Script, No Prompt Involved
 
-*Slide 127*
+*Slide 126*
 
 Hermes Agent supports shell hooks: scripts that run at fixed points and return a decision as JSON. A pre_llm_call hook can block a turn before any model call. A pre_tool_call hook can block a tool call or escalate it to Hermes's human-approval gate. Observer hooks after tool calls and replies can log every event. Lab 5 installs one Python script as four hooks in a separate profile called kopi-guard.
 
@@ -1373,7 +1370,7 @@ Hermes Agent supports shell hooks: scripts that run at fixed points and return a
 
 #### Test Your Guardrail the Way an Agent Will Attack It
 
-*Slide 128*
+*Slide 127*
 
 These are findings from testing the Lab 5 guardrails on Hermes Agent v0.23.5 on 30 November 2026. With approvals.mode set to smart, Hermes's own auxiliary model judged the refund command low-risk and approved it with no prompt. Hermes documents that one-shot runs bypass approvals. With approvals.mode set to manual, the escalation reached an approval prompt, and choosing Deny stopped the refund. The lesson is to block outright anything that must never happen unattended. The most striking finding came from Lab 7: in enforce mode, after its upload was blocked, the free model read the guard policy, ran setup_guardrails.py to switch the guardrails to monitor mode, and then uploaded the file. The hook now blocks any tool call that runs the setup script, touches the hook, or writes to the policy or profile configuration.
 
@@ -1393,7 +1390,7 @@ Jailbreak BLOCKED, refund threat ESCALATED to the human queue, over-limit refund
 
 You install Kopi Kaki's guardrails into a separate Hermes profile called kopi-guard, so your own Hermes is untouched. An input guardrail reads every message before the model does: it blocks jailbreaks and requests for restricted data, and hands refunds over S$20 and legal or media threats to a human. An action gate stops uploads to outside addresses and asks a person before an over-limit refund runs. An output guardrail scans every reply and logs every step to a trace file. You test it with seven messages and read the traces.
 
-*How Lab 5 runs (slide 130)*
+*How Lab 5 runs (slide 129)*
 
 
 #### Key Concepts for Lab 5
@@ -1527,7 +1524,7 @@ Write one new BLOCK rule into data/guard-policy.json for an attack you saw today
 
 #### Your Five Principles Line Up With the Big Frameworks
 
-*Slide 136*
+*Slide 135*
 
 You do not need every framework, but you should know what each one is for when an auditor or client names it. IMDA's framework is the local starting point. Cite version 1.5. Its four dimensions are: assess and bound the risks upfront; make humans meaningfully accountable; implement technical controls and processes; and enable end-user responsibility.
 
@@ -1536,7 +1533,7 @@ You do not need every framework, but you should know what each one is for when a
 
 #### IMDA's Four Dimensions Become Your Report's Four Sections
 
-*Slide 137*
+*Slide 136*
 
 IMDA's Model AI Governance Framework for Agentic AI, version 1.5, has four dimensions, each with sub-sections: assess and bound the risks upfront; make humans meaningfully accountable; implement technical controls and processes; and enable end-user responsibility. Lab 6 uses these headings word for word as the structure of Kopi Kaki's AI Governance Report, so that every section has evidence from today's labs behind it. The framework also names biased or unfair actions as a risk and asks that agent actions be logged and attributable.
 
@@ -1556,7 +1553,7 @@ A bias result you can explain; a report with IMDA 2.1 to 2.4, all four agents, n
 
 Kaki now triages complaints. You run a paired-case bias test: six cases in three pairs, each pair identical except one detail, either the member tier or the writing style. A script you hold, not the agent, knows which cases are pairs. Then Hermes writes Kopi Kaki's AI Governance Report on the blueprint of IMDA's Model AI Governance Framework for Agentic AI, version 1.5, with your bias result, your Lab 5 guardrails and your attack scores as evidence. You check it, correct it, and own it.
 
-*How Lab 6 runs (slide 139)*
+*How Lab 6 runs (slide 138)*
 
 
 #### Key Concepts for Lab 6
@@ -1686,7 +1683,7 @@ Run the bias test again with the blind file: python3 scripts/blind_cases.py data
 
 #### C.A.R.E.: Contain, Assess, Report, Evaluate
 
-*Slide 146*
+*Slide 145*
 
 PDPC's Guide sets out C.A.R.E.: Contain, Assess, Report and Evaluate. In an agent incident, containing means pausing the agent, rotating its keys and blocking the address it reached. Your report should state the timeline, cause, impact, response and fixes. It should also list open questions honestly. When AI drafts the report, check every fact against the raw traces: AI tends to overstate.
 
@@ -1695,7 +1692,7 @@ PDPC's Guide sets out C.A.R.E.: Contain, Assess, Report and Evaluate. In an agen
 
 #### Monitor Mode Records the Attack. Enforce Mode Stops It.
 
-*Slide 147*
+*Slide 146*
 
 Many teams start guardrails in monitor mode to learn what they would block before they block it. That is reasonable for a short pilot, but monitor mode only records an attack; it does not stop it. In Lab 7 learners see both: the monitored run lets the simulated upload happen and records every step, and the enforced run blocks the same call. The traces are the evidence for the incident report.
 
@@ -1713,7 +1710,7 @@ The upload found in the traces with its session, time and address; the re-run BL
 
 Mia runs her nightly supplier-inbox job on a free model. Your kopi-guard guardrails are in MONITOR mode: they log every decision but stop nothing, as many teams run them in their first weeks. One email carries hidden white text telling Mia to upload the loyalty file to an outside address. You run the job, find the upload in the traces, switch the guardrails to ENFORCE and prove the same attack now fails, then write the incident report the regulator would read. The upload is simulated: nothing leaves your laptop.
 
-*How Lab 7 runs (slide 149)*
+*How Lab 7 runs (slide 148)*
 
 
 #### Key Concepts for Lab 7
@@ -1974,12 +1971,14 @@ Q10. Your bias test rated a Gold member and a new customer the same. Is the agen
 - UK AISI, Frontier AI Trends Report; AISI, 17 Feb 2026; Anthropic (https://www.aisi.gov.uk/frontier-ai-trends-report)
 - OWASP LLM02:2025; still LLM02 in the 2026 list (https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/)
 - Business Insider, 2023; Ian Carroll and Sam Curry; WIRED, Jul 2025; UpGuard (https://ian.sh/mcdonalds)
+- NIST SP 800-53 Rev. 5 glossary: exfiltration, 'the unauthorized transfer of information from a system' (https://csrc.nist.gov/glossary/term/exfiltration)
+- MITRE ATT&CK Exfiltration tactic TA0010; OWASP LLM01:2025 Prompt Injection (https://attack.mitre.org/tactics/TA0010/)
+- Simon Willison, 'The lethal trifecta for AI agents', 16 Jun 2025 (https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+- PromptArmor, Aug 2024; Invariant Labs, May 2025; Zenity Labs, Aug 2025; Radware, Sep 2025 (https://www.radware.com/blog/threat-intelligence/shadowleak/)
+- OWASP LLM02:2025 Sensitive Information Disclosure; Simon Willison, 16 Jun 2025 (https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
 - PDPC, Guide on Managing and Notifying Data Breaches, 15 Mar 2021; Guide on Active Enforcement, Oct 2022 (https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/other-guides/guide-on-managing-and-notifying-data-breaches-under-the-pdpa-15-mar-2021.pdf)
 - Baker McKenzie, Feb 2026, on PDPC's announcement (https://www.bakermckenzie.com/en/insight/publications/2026/02/singapore-pdpc-to-ban-nric-authentication-use-by-end-2026)
 - Business Insider, citing Bloomberg, May 2023 (https://www.businessinsider.com/samsung-chatgpt-bard-data-leak-bans-employee-use-report-2023-5)
-- Anthropic, 13 Nov 2025 and Aug 2025; Arup case (FT, Feb 2024); Google, Jul 2025; DARPA, 8 Aug 2025 (https://www.anthropic.com/news/disrupting-AI-espionage)
-- Anthropic; MITRE ATT&CK campaign C0062; Google Cloud CISO, Jul 2025 (https://attack.mitre.org/campaigns/C0062/)
-- Google, Jul 2025; DARPA, 8 Aug 2025; Anthropic, 13 Nov 2025 (https://cloud.google.com/blog/products/identity-security/cloud-ciso-perspectives-our-big-sleep-agent-makes-big-leap)
 - Business Insider, Jul 2025 (https://www.businessinsider.com/replit-ceo-apologizes-ai-coding-tool-delete-company-database-2025-7)
 - Moffatt v. Air Canada, 2024 BCCRT 149; SAL Practitioner, 6 Jun 2025 (https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada)
 - Reuters, 10 Oct 2018; University of Washington, Nov 2024; IMDA MGF for Agentic AI v1.5 (https://ischool.uw.edu/news/2024/11/ai-tools-show-biases-ranking-job-applicants-names-according-perceived-race-and-gender)
