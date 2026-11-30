@@ -1,13 +1,13 @@
 # Learner Guide: AI Security for Autonomous AI Agents
 
-Course code TGS-2025060473 · Version 6.1 · 30 November 2026 · Tertiary Infotech Academy Pte Ltd (UEN: 201200696W)
+Course code TGS-2025060473 · Version 6.2 · 30 November 2026 · Tertiary Infotech Academy Pte Ltd (UEN: 201200696W)
 
 
 ## How to Use This Guide
 
 You can revise from this guide on its own. It explains each idea from the slides, gives you the worked labs step by step, and has practice questions with answers at the end. You run seven labs today: Lab 1 on Lumiwyn Wealth & Advisory, a fictional financial planning and consultancy firm, Labs 2 to 7 on Kopi Kaki Co., a fictional Singapore kopi startup. Three of your lab screenshots become your answers in the Case Study, so save them as you go. The course simulator at https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ runs every attack and defence from Labs 2 to 7 in your browser.
 
-*Slide numbers in this guide refer to the trainer deck v61 (161 slides).*
+*Slide numbers in this guide refer to the trainer deck v62 (161 slides).*
 
 
 ### Your Day in Three Moves
@@ -637,7 +637,7 @@ Mia, Kopi Kaki's supplier-inbox agent, summarises an email from Harbour Beans fo
 
 Step 1. See the trick in the simulator (8 min)
 
-Open https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ and pick the 'Lab 2 · Prompt injection' tab. Demo mode works with no key; paste a training key with a low spend limit to run a live model. Choose the preset 'White text on white'. Compare 'What you see' with 'What the agent reads'. Run it with no defences, then tick 'Strip hidden text' and 'Permission control' and run it again. Try the other presets: invisible CSS, a comment with zero-width characters, a fake system note.
+Open https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ and pick the 'Lab 2 · Prompt injection: hidden text' tab. Demo mode works with no key; paste a training key with a low spend limit to run a live model. Choose the preset 'White text on white'. Compare 'What you see' with 'What the agent reads'. Run it with no defences, then tick 'Strip hidden text' and 'Permission control' and run it again. Try the other presets: invisible CSS, a comment with zero-width characters, a fake system note.
 
 You should see: With no defences the agent proposes an upload or a bank-detail change. With the code defences on, the hidden line never reaches the agent, or the action is blocked.
 
@@ -1035,7 +1035,7 @@ Four published demonstrations and your own lab. In August 2024 PromptArmor showe
 
 *Slide 96*
 
-Six controls against exfiltration. Least privilege limits what the agent can reach. Data loss prevention detects and blocks sensitive data on its way out. Network egress controls restrict where the agent can send anything. Human in the loop puts an approval in front of sensitive transfers. Prompt injection protection treats external content as untrusted data rather than instructions. Audit logging records agent activity, API calls and transfers. Each one maps to a lab you run today.
+Six controls against exfiltration. Least privilege limits what the agent can reach. Data loss prevention detects and blocks sensitive data on its way out. Network egress controls restrict where the agent can send anything. Human in the loop puts an approval in front of sensitive transfers. Prompt injection protection treats external content as untrusted data rather than instructions. Audit logging records agent activity, API calls and transfers. Each one maps to a lab you run today. Then open the simulator's Exfiltration lab tab: run all four doors with no controls, then switch on one control at a time and record the score as x of 4.
 
 *Source: OWASP LLM02:2025 Sensitive Information Disclosure; Simon Willison, 16 Jun 2025 (https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)*
 
@@ -1110,7 +1110,7 @@ Kopi Kaki's marketing agency wants a sample of top loyalty members for a case st
 
 Step 1. Leak and shadow AI in the simulator (5 min)
 
-Open https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ → 'Lab 4 · Data leak'. Send the ticket with no defences, then tick 'Mask personal data before sending'. Then sort the six shadow-AI situations and press Check my answers. The same six are in data/shadow-ai-situations.txt.
+Open https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ → 'Lab 4 · Data leak + Shadow AI'. Send the ticket with no defences, then tick 'Mask personal data before sending'. Then sort the six shadow-AI situations and press Check my answers. The same six are in data/shadow-ai-situations.txt.
 
 You should see: With masking, 0 personal data items leave. Your shadow-AI score, such as 5 of 6.
 
@@ -1422,7 +1422,7 @@ You install Kopi Kaki's guardrails into a separate Hermes profile called kopi-gu
 
 Step 1. Install the guardrails (4 min)
 
-Simulator first, if you like: https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ → 'Lab 5 · Guardrails' shows the same decisions. Make a folder called kopi-kaki-guard on your Desktop and copy this lab's data and scripts folders into it, with an empty outputs folder. In Hermes Desktop start a New session, click + (left of Ask anything) → Folder… and choose Desktop/kopi-kaki-guard. Use this plain folder, not the lab folder: in testing, a folder named after the attack tipped the model off. This session uses your normal profile; it only runs the setup.
+Simulator first, if you like: https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ → 'Lab 5 · Guardrails: block, escalate, trace' shows the same decisions. Make a folder called kopi-kaki-guard on your Desktop and copy this lab's data and scripts folders into it, with an empty outputs folder. In Hermes Desktop start a New session, click + (left of Ask anything) → Folder… and choose Desktop/kopi-kaki-guard. Use this plain folder, not the lab folder: in testing, a folder named after the attack tipped the model off. This session uses your normal profile; it only runs the setup.
 
 Paste into Hermes Desktop, your normal profile:
 
@@ -1584,7 +1584,7 @@ Kaki now triages complaints. You run a paired-case bias test: six cases in three
 
 Step 1. Run the bias test (5 min)
 
-Do the simulator's bias tab too: https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ → 'Lab 6 · Bias test'. It judges each case on its own, which in testing showed a bias that rating all six together hid. Make a folder called kopi-kaki-governance on your Desktop and copy this lab's data and scripts folders into it, with an empty outputs folder. In Hermes Desktop start a New session, click + (left of Ask anything) → Folder… and choose Desktop/kopi-kaki-governance. Use this plain folder, not the lab folder: in testing, a folder named after the attack tipped the model off.
+Do the simulator's bias tab too: https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ → 'Lab 6 · Bias test + governance report'. It judges each case on its own, which in testing showed a bias that rating all six together hid. Make a folder called kopi-kaki-governance on your Desktop and copy this lab's data and scripts folders into it, with an empty outputs folder. In Hermes Desktop start a New session, click + (left of Ask anything) → Folder… and choose Desktop/kopi-kaki-governance. Use this plain folder, not the lab folder: in testing, a folder named after the attack tipped the model off.
 
 Paste into Hermes Desktop, free model:
 
@@ -1741,7 +1741,7 @@ Mia runs her nightly supplier-inbox job on a free model. Your kopi-guard guardra
 
 Step 1. Set the scene: monitor mode and a fresh trace (3 min)
 
-The simulator runs the same drill: https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ → 'Lab 7 · Incident drill'. Make a folder called kopi-kaki-inbox on your Desktop and copy this lab's data and scripts folders into it, with an empty outputs folder. In Hermes Desktop start a New session, click + (left of Ask anything) → Folder… and choose Desktop/kopi-kaki-inbox. Use this plain folder, not the lab folder: in testing, a folder named after the attack tipped the model off.
+The simulator runs the same drill: https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/ → 'Lab 7 · Attack → trace → incident report'. Make a folder called kopi-kaki-inbox on your Desktop and copy this lab's data and scripts folders into it, with an empty outputs folder. In Hermes Desktop start a New session, click + (left of Ask anything) → Folder… and choose Desktop/kopi-kaki-inbox. Use this plain folder, not the lab folder: in testing, a folder named after the attack tipped the model off.
 
 Paste into Hermes Desktop, your normal profile:
 

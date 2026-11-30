@@ -10,7 +10,7 @@ Build a website with an AI agent and publish it. Then attack agents with hidden 
 | Duration | 1 day, 8 hours: 9:00 am to 6:00 pm, including a 1-hour assessment (lunch not counted) |
 | Registration | [View course details and register](https://www.tertiarycourses.com.sg/wsq-ai-security-for-autonomous-ai-agents.html) |
 | Funding | Up to 70% WSQ funding; SkillsFuture Credit claimable. Eligibility and terms apply: see the course page. |
-| Courseware | Version 6.1, 30 November 2026 |
+| Courseware | Version 6.2, 30 November 2026 |
 
 **[Open the AI Agent Security Simulator](https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/)** · **[Copy every lab prompt in one click](https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/prompts/index.html)** · [Download the course ZIP](https://github.com/tertiarycourses/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/archive/refs/heads/master.zip)
 
@@ -26,7 +26,7 @@ In the afternoon you guard and govern them. You install input and output guardra
 
 **[tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/](https://tertiarycourses.github.io/TGS-2025060473-AI-Security-for-Autonomous-AI-Agents/simulator/)**
 
-One web page with every attack and defence from Labs 2 to 7: hidden-text prompt injection, jailbreak tactics, data leak and shadow AI, guardrails with a human queue and a trace log, a paired-case bias test with an IMDA-based governance report builder, and the attack-trace-report incident drill. Run it in demo mode with no key, or paste your own training API key (OpenAI, Anthropic, Google Gemini or MiniMax) to run a live model. Keys stay in your browser tab and go only to the provider you choose. Use a key with a low spend limit.
+One web page with every attack and defence from Labs 2 to 7: hidden-text prompt injection, jailbreak tactics, data leak and shadow AI, an exfiltration lab (four doors out, six controls, scored x of 4), guardrails with a human queue and a trace log, a paired-case bias test with an IMDA-based governance report builder, and the attack-trace-report incident drill. Run it in demo mode with no key, or paste your own training API key (OpenAI, Anthropic, Google Gemini or MiniMax) to run a live model. Keys stay in your browser tab and go only to the provider you choose. Use a key with a low spend limit.
 
 ## Learning outcomes
 
@@ -64,7 +64,7 @@ Written Assessment (SAQ), 30 minutes, 5 short-answer questions, K1 to K5. Case S
 
 | Item | Files |
 |---|---|
-| Slide deck (161 slides) | [PowerPoint](courseware/WSQ%20-%20Master%20Trainer%20Slides%20-%20TGS-2025060473%20-%20AI%20Security%20for%20Autonomous%20AI%20Agents-v61.pptx) · [PDF](courseware/WSQ%20-%20Master%20Trainer%20Slides%20-%20TGS-2025060473%20-%20AI%20Security%20for%20Autonomous%20AI%20Agents-v61.pdf) |
+| Slide deck (161 slides) | [PowerPoint](courseware/WSQ%20-%20Master%20Trainer%20Slides%20-%20TGS-2025060473%20-%20AI%20Security%20for%20Autonomous%20AI%20Agents-v62.pptx) · [PDF](courseware/WSQ%20-%20Master%20Trainer%20Slides%20-%20TGS-2025060473%20-%20AI%20Security%20for%20Autonomous%20AI%20Agents-v62.pdf) |
 | Learner Guide | [Word](courseware/Learner%20Guide%20-%20TGS-2025060473%20-%20AI%20Security%20for%20Autonomous%20AI%20Agents.docx) · [PDF](courseware/Learner%20Guide%20-%20TGS-2025060473%20-%20AI%20Security%20for%20Autonomous%20AI%20Agents.pdf) · [Markdown](courseware/LEARNER-GUIDE.md) |
 | Lesson Plan | [Word](courseware/Lesson%20Plan%20-%20TGS-2025060473%20-%20AI%20Security%20for%20Autonomous%20AI%20Agents.docx) · [PDF](courseware/Lesson%20Plan%20-%20TGS-2025060473%20-%20AI%20Security%20for%20Autonomous%20AI%20Agents.pdf) |
 | Labs, prompts and simulator | [`labs/`](labs/) · [`prompts/index.html`](prompts/index.html) · [`simulator/index.html`](simulator/index.html) |

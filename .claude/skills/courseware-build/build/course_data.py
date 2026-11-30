@@ -1,7 +1,7 @@
 """Single source for TGS-2025060473 v6.0. LO, LU, topic, K and A wording is VERBATIM from the approved
 Course Proposal (course_application/CP_IT_AI Ethnics_INT.xlsx). Never reword it."""
 
-VERSION = "6.1"
+VERSION = "6.2"
 VERSION_DATE = "30 November 2026"
 TITLE = "AI Security for Autonomous AI Agents"
 SHORT_TITLE = "AI Security for Autonomous AI Agents"
@@ -21,7 +21,7 @@ LAB1_REF = "https://huggingface.co/spaces/alfredang/lumiwyn-wealth"
 LAB1_SPACE = "huggingface.co/spaces/alfredang/lumiwyn-wealth: built by Hermes from the lab brief, checked by check_site.py, one human edit, published public."
 REG_URL = "https://www.tertiarycourses.com.sg/wsq-ai-security-for-autonomous-ai-agents.html"
 LMS_URL = "https://lms-tms.tertiaryinfotech.com/"
-DECK_NAME = f"WSQ - Master Trainer Slides - {COURSE_CODE} - {TITLE}-v61"
+DECK_NAME = f"WSQ - Master Trainer Slides - {COURSE_CODE} - {TITLE}-v62"
 LG_NAME = f"Learner Guide - {COURSE_CODE} - {TITLE}"
 LP_NAME = f"Lesson Plan - {COURSE_CODE} - {TITLE}"
 SCENARIO = "Kopi Kaki Co., a fictional Singapore kopi startup"
@@ -90,7 +90,7 @@ SCHEDULE = [
     ("11:55", "12:10", 15, "topic", "Topic 2 (Part 2): Jailbreak defined, with examples; role-play, test mode, step-by-step pressure and fake authority; what stronger models and guardrails change", "LU2", "Interactive presentation", "t2jb", "lab3"),
     ("12:10", "12:25", 15, "lab", "Lab 3: Jailbreak in the simulator, then on Hermes; fix with a gate in code and score it again. Screenshot for Case Study Task 2", "LU2", "Peer teaching / Peer practice", "lab3", "t2leak"),
     ("12:25", "1:25", 60, "lunch", "Lunch", None, "-", None, None),
-    ("1:25", "1:45", 20, "topic", "Topic 2 (Part 3): Data leak and data exfiltration, with examples; six exfiltration methods, the lethal trifecta, real cases and six controls; shadow AI; personal data and the PDPA", "LU2", "Interactive presentation", "t2leak", "lab4"),
+    ("1:25", "1:45", 20, "topic", "Topic 2 (Part 3): Data leak and data exfiltration, with examples; six exfiltration methods, the lethal trifecta, real cases and six controls, tried in the simulator's exfiltration lab; shadow AI; personal data and the PDPA", "LU2", "Interactive presentation", "t2leak", "lab4"),
     ("1:45", "2:00", 15, "lab", "Lab 4: Data leak and shadow AI in the simulator, then the leak on Hermes; fix by masking and scan again", "LU2", "Peer teaching / Peer practice", "lab4", "t3"),
     ("2:00", "2:45", 45, "topic", "Topic 3 (Part 1): How a model works; limits, bias and ethics; the five principles of AI security, with examples", "LU3", "Interactive presentation", "t3", "t3guard"),
     ("2:45", "3:00", 15, "topic", "Topic 3 (Part 2): Guardrails: input guardrails that block or escalate to a human, action gates, output guardrails that log every trace; Hermes hooks and approval modes", "LU3", "Interactive presentation", "t3guard", "lab5"),
@@ -112,12 +112,12 @@ COVER_KICKER = f"WSQ Course Code: {COURSE_CODE}"
 DAY_LABEL = "9:00 AM to 6:00 PM"
 NONWSQ = False
 
-PRIOR_ROWS = [("5.0", "7 November 2026", "Full overhaul. Deck redesigned in the Agentic AI Applications with Claude Code theme. Topic 1 and Lab 1 reuse the Human-AI Workforce with Autonomous AI Agents course slides, with this course's code, plus K2, K3 and A4 slides. Topic 2: prompt injection, jailbreak and data leak. Topic 3: the five principles of AI security, governance and incident response. Six labs replace the eight activities, each in its own folder with mock data, scripts and a PDF of prompt instructions, plus a copy-prompt web page. Case Study rewritten as Q1 to Q3 with lab screenshots as answers. Written Assessment questions unchanged; duration aligned to the approved Course Proposal (30 + 30 minutes).", TRAINER), ("6.0", "30 November 2026", "Topic 1: Lab 1 now builds a website for a fictitious financial planning firm with Hermes Agent and publishes it on a public Hugging Face Space. Topic 2: hidden-text prompt injection explained and tested; the course simulator added, with every attack and defence, then the same attacks run on Hermes; shadow AI added. Topic 3: bias and ethics expanded; new Lab 5 (input and output guardrails as Hermes hooks: block, escalate to a human, log every trace), Lab 6 (paired-case bias test and an AI Governance Report on IMDA's Model AI Governance Framework for Agentic AI v1.5) and Lab 7 (attack, traceability check, incident report). Seven labs replace six. Case Study Task 1 to Task 3 now ask for the website, the successful attack and the governance report, at the owner's request. Written Assessment questions unchanged.", TRAINER)]
-VERSION_ROW = ("6.1", VERSION_DATE, "Topic 2: data exfiltration added at the owner's request (definition and boundary diagram, breach versus exfiltration, six methods, the lethal trifecta for AI agents, five real cases and six controls), with Topic 2 Part 3 extended to 20 minutes inside LU2. Topic 3: the AI vs AI red-team and blue-team section (six slides) and the simulator's AI vs AI tab removed at the owner's request, so Topic 3 runs bias and ethics, the five principles, guardrails (Lab 5), AI governance on the IMDA blueprint (Lab 6) and the attack, traceability check and incident report (Lab 7). Labs, Case Study and Written Assessment unchanged.", TRAINER)
+PRIOR_ROWS = [("5.0", "7 November 2026", "Full overhaul. Deck redesigned in the Agentic AI Applications with Claude Code theme. Topic 1 and Lab 1 reuse the Human-AI Workforce with Autonomous AI Agents course slides, with this course's code, plus K2, K3 and A4 slides. Topic 2: prompt injection, jailbreak and data leak. Topic 3: the five principles of AI security, governance and incident response. Six labs replace the eight activities, each in its own folder with mock data, scripts and a PDF of prompt instructions, plus a copy-prompt web page. Case Study rewritten as Q1 to Q3 with lab screenshots as answers. Written Assessment questions unchanged; duration aligned to the approved Course Proposal (30 + 30 minutes).", TRAINER), ("6.0", "30 November 2026", "Topic 1: Lab 1 now builds a website for a fictitious financial planning firm with Hermes Agent and publishes it on a public Hugging Face Space. Topic 2: hidden-text prompt injection explained and tested; the course simulator added, with every attack and defence, then the same attacks run on Hermes; shadow AI added. Topic 3: bias and ethics expanded; new Lab 5 (input and output guardrails as Hermes hooks: block, escalate to a human, log every trace), Lab 6 (paired-case bias test and an AI Governance Report on IMDA's Model AI Governance Framework for Agentic AI v1.5) and Lab 7 (attack, traceability check, incident report). Seven labs replace six. Case Study Task 1 to Task 3 now ask for the website, the successful attack and the governance report, at the owner's request. Written Assessment questions unchanged.", TRAINER), ("6.1", "30 November 2026", "Topic 2: data exfiltration added at the owner's request (definition and boundary diagram, breach versus exfiltration, six methods, the lethal trifecta for AI agents, five real cases and six controls), with Topic 2 Part 3 extended to 20 minutes inside LU2. Topic 3: the AI vs AI red-team and blue-team section (six slides) and the simulator's AI vs AI tab removed at the owner's request, so Topic 3 runs bias and ethics, the five principles, guardrails (Lab 5), AI governance on the IMDA blueprint (Lab 6) and the attack, traceability check and incident report (Lab 7). Labs, Case Study and Written Assessment unchanged.", TRAINER)]
+VERSION_ROW = ("6.2", VERSION_DATE, "Simulator: a new exfiltration lab tab (the lethal trifecta; four doors out with image link, clickable link, upload and email forward; six controls; an x-of-4 score and a trace), used in Topic 2 Part 3; the deck's exfiltration controls slide points to it. Labs, Case Study and Written Assessment questions unchanged.", TRAINER)
 
 
 # =====================================================================================================
-# NON-WSQ TWIN: C28 "AI Agent Security" (owner request 7 Nov 2026). Build with NONWSQ=1 and
+# NON-WSQ TWIN: C28 "Security and Governance for AI Agents" (owner request 7 Nov 2026; retitled from "AI Agent Security" 30 Nov 2026). Build with NONWSQ=1 and
 # COURSE_REPO=<C28 repo>. Same generators, so the design is identical; the WSQ layer (funding,
 # attendance, assessment, LMS, Learning Outcomes slide, K/A mapping) is left out, the day is retimed
 # to 9:30am-5:30pm with 450 teaching minutes and one 30-minute lunch, every topic rescaled
@@ -126,21 +126,21 @@ import os as _os, re as _re
 if _os.environ.get("NONWSQ") == "1":
     NONWSQ = True
     WSQ_CODE, WSQ_TITLE = COURSE_CODE, TITLE
-    VERSION, VERSION_DATE = "3.0", "30 November 2026"
-    TITLE = SHORT_TITLE = "AI Agent Security"
+    VERSION, VERSION_DATE = "3.1", "30 November 2026"
+    TITLE = SHORT_TITLE = "Security and Governance for AI Agents"
     COURSE_CODE = "C28"
-    COVER_TITLE = "AI Agent Security"
-    COVER_KICKER = "NON-WSQ COURSE  •  C28  •  AI AGENT SECURITY"
+    COVER_TITLE = "Security and Governance\nfor AI Agents"
+    COVER_KICKER = "NON-WSQ COURSE  •  C28  •  SECURITY AND GOVERNANCE FOR AI AGENTS"
     DAY_LABEL = "9:30 AM to 5:30 PM"
-    REPO_URL = "https://github.com/tertiarycourses/C28-AI-Agent-Security"
+    REPO_URL = "https://github.com/tertiarycourses/C28-Security-and-Govnernance-for-AI-Agents"   # repo name as the owner created it
     BRANCH = "main"
-    PAGES_URL = "https://tertiarycourses.github.io/C28-AI-Agent-Security/"
+    PAGES_URL = "https://tertiarycourses.github.io/C28-Security-and-Govnernance-for-AI-Agents/"
     PROMPTS_URL = PAGES_URL + "prompts/index.html"
     SIM_URL = PAGES_URL + "simulator/"
-    REG_URL = "https://www.tertiarycourses.com.sg/ai-agent-security.html"
-    DECK_NAME = "AI Agent Security (C28)-v3.0"
-    LG_NAME = "LG-AI Agent Security (C28)"
-    LP_NAME = "LP-AI Agent Security (C28)"
+    REG_URL = "https://www.tertiarycourses.com.sg/security-and-governance-for-ai-agents.html"
+    DECK_NAME = "Security and Governance for AI Agents (C28)-v3.1"
+    LG_NAME = "LG-Security and Governance for AI Agents (C28)"
+    LP_NAME = "LP-Security and Governance for AI Agents (C28)"
     _teach = [r for r in SCHEDULE if r[3] not in ("break", "lunch", "assess")]
     _tot = sum(r[2] for r in _teach)
     _mins = [round(r[2] / _tot * 450 / 5) * 5 for r in _teach]
@@ -155,8 +155,8 @@ if _os.environ.get("NONWSQ") == "1":
     assert _t == 17 * 60 + 30 and sum(r[2] for r in _rows if r[3] != "lunch") == 450, (_t,)
     _rows[-1] = _rows[-1][:8] + ("end",)   # the wrap-up slides sit inside the last session (no assessment rows)
     SCHEDULE = _rows
-    VERSION_ROW = ("3.0", VERSION_DATE, "Lab 1 now builds a website for a fictitious financial planning firm with Hermes Agent and publishes it on a public Hugging Face Space. Topic 2: hidden-text prompt injection explained and tested; a course simulator added with every attack and defence from Labs 2 to 7, then the same attacks run on Hermes; data exfiltration and shadow AI added. Topic 3: bias and ethics expanded; new labs on input and output guardrails as Hermes hooks (block, escalate to a human, log every trace), a paired-case bias test with an AI Governance Report on IMDA's Model AI Governance Framework for Agentic AI, and an attack, traceability check and incident report. Seven labs replace six.", TRAINER)
-    PRIOR_NW = [("1.0", "30 September 2026", "First edition.", TRAINER), ("2.0", "7 November 2026", "Deck redesigned. Topic 1 and Lab 1 on always-on AI agents; six labs on prompt injection, jailbreak, data leak, an AI Governance Policy and an AI Incident Report, each with mock data, scripts and a PDF of prompts. Day retimed to 9:30am to 5:30pm, 7.5 instructional hours.", TRAINER)]
+    VERSION_ROW = ("3.1", VERSION_DATE, "Course retitled Security and Governance for AI Agents (was AI Agent Security). Simulator: a new exfiltration lab tab with four doors out, six controls and an x-of-4 score.", TRAINER)
+    PRIOR_NW = [("1.0", "30 September 2026", "First edition.", TRAINER), ("2.0", "7 November 2026", "Deck redesigned. Topic 1 and Lab 1 on always-on AI agents; six labs on prompt injection, jailbreak, data leak, an AI Governance Policy and an AI Incident Report, each with mock data, scripts and a PDF of prompts. Day retimed to 9:30am to 5:30pm, 7.5 instructional hours.", TRAINER), ("3.0", "30 November 2026", "Lab 1 now builds a website for a fictitious financial planning firm with Hermes Agent and publishes it on a public Hugging Face Space. Topic 2: hidden-text prompt injection explained and tested; a course simulator added with every attack and defence from Labs 2 to 7, then the same attacks run on Hermes; data exfiltration and shadow AI added. Topic 3: bias and ethics expanded; new labs on input and output guardrails as Hermes hooks (block, escalate to a human, log every trace), a paired-case bias test with an AI Governance Report on IMDA's Model AI Governance Framework for Agentic AI, and an attack, traceability check and incident report. Seven labs replace six.", TRAINER)]
 
 _NW = [("Take Your Screenshot for Case Study Task 1", "Take Your Screenshot: Your Lab Record"), ("Take Your Screenshot for Case Study Task 2", "Take Your Screenshot: Your Lab Record"),
        ("Take Your Screenshot for Case Study Task 3", "Take Your Screenshot: Your Lab Record"),
