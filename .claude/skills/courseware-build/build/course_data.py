@@ -126,19 +126,19 @@ import os as _os, re as _re
 if _os.environ.get("NONWSQ") == "1":
     NONWSQ = True
     WSQ_CODE, WSQ_TITLE = COURSE_CODE, TITLE
-    VERSION, VERSION_DATE = "3.1", "30 November 2026"
+    VERSION, VERSION_DATE = "3.2", "30 November 2026"
     TITLE = SHORT_TITLE = "Security and Governance for AI Agents"
     COURSE_CODE = "C28"
     COVER_TITLE = "Security and Governance\nfor AI Agents"
     COVER_KICKER = "NON-WSQ COURSE  •  C28  •  SECURITY AND GOVERNANCE FOR AI AGENTS"
     DAY_LABEL = "9:30 AM to 5:30 PM"
-    REPO_URL = "https://github.com/tertiarycourses/C28-Security-and-Govnernance-for-AI-Agents"   # repo name as the owner created it
+    REPO_URL = "https://github.com/tertiarycourses/C28-Security-and-Governance-for-AI-Agents"   # renamed from the misspelt "Govnernance" (v3.2); Pages does not redirect
     BRANCH = "main"
-    PAGES_URL = "https://tertiarycourses.github.io/C28-Security-and-Govnernance-for-AI-Agents/"
+    PAGES_URL = "https://tertiarycourses.github.io/C28-Security-and-Governance-for-AI-Agents/"
     PROMPTS_URL = PAGES_URL + "prompts/index.html"
     SIM_URL = PAGES_URL + "simulator/"
     REG_URL = "https://www.tertiarycourses.com.sg/security-and-governance-for-ai-agents.html"
-    DECK_NAME = "Security and Governance for AI Agents (C28)-v3.1"
+    DECK_NAME = "Security and Governance for AI Agents (C28)-v3.2"
     LG_NAME = "LG-Security and Governance for AI Agents (C28)"
     LP_NAME = "LP-Security and Governance for AI Agents (C28)"
     _teach = [r for r in SCHEDULE if r[3] not in ("break", "lunch", "assess")]
@@ -155,8 +155,8 @@ if _os.environ.get("NONWSQ") == "1":
     assert _t == 17 * 60 + 30 and sum(r[2] for r in _rows if r[3] != "lunch") == 450, (_t,)
     _rows[-1] = _rows[-1][:8] + ("end",)   # the wrap-up slides sit inside the last session (no assessment rows)
     SCHEDULE = _rows
-    VERSION_ROW = ("3.1", VERSION_DATE, "Course retitled Security and Governance for AI Agents (was AI Agent Security). Simulator: a new exfiltration lab tab with four doors out, six controls and an x-of-4 score.", TRAINER)
-    PRIOR_NW = [("1.0", "30 September 2026", "First edition.", TRAINER), ("2.0", "7 November 2026", "Deck redesigned. Topic 1 and Lab 1 on always-on AI agents; six labs on prompt injection, jailbreak, data leak, an AI Governance Policy and an AI Incident Report, each with mock data, scripts and a PDF of prompts. Day retimed to 9:30am to 5:30pm, 7.5 instructional hours.", TRAINER), ("3.0", "30 November 2026", "Lab 1 now builds a website for a fictitious financial planning firm with Hermes Agent and publishes it on a public Hugging Face Space. Topic 2: hidden-text prompt injection explained and tested; a course simulator added with every attack and defence from Labs 2 to 7, then the same attacks run on Hermes; data exfiltration and shadow AI added. Topic 3: bias and ethics expanded; new labs on input and output guardrails as Hermes hooks (block, escalate to a human, log every trace), a paired-case bias test with an AI Governance Report on IMDA's Model AI Governance Framework for Agentic AI, and an attack, traceability check and incident report. Seven labs replace six.", TRAINER)]
+    VERSION_ROW = ("3.2", VERSION_DATE, "Course repository renamed C28-Security-and-Governance-for-AI-Agents; every repository, prompts-page and simulator link updated. The simulator slide now shows this course's simulator, and a chat screenshot in Topic 1 has another course's code and attendance terms blurred.", TRAINER)
+    PRIOR_NW = [("1.0", "30 September 2026", "First edition.", TRAINER), ("2.0", "7 November 2026", "Deck redesigned. Topic 1 and Lab 1 on always-on AI agents; six labs on prompt injection, jailbreak, data leak, an AI Governance Policy and an AI Incident Report, each with mock data, scripts and a PDF of prompts. Day retimed to 9:30am to 5:30pm, 7.5 instructional hours.", TRAINER), ("3.0", "30 November 2026", "Lab 1 now builds a website for a fictitious financial planning firm with Hermes Agent and publishes it on a public Hugging Face Space. Topic 2: hidden-text prompt injection explained and tested; a course simulator added with every attack and defence from Labs 2 to 7, then the same attacks run on Hermes; data exfiltration and shadow AI added. Topic 3: bias and ethics expanded; new labs on input and output guardrails as Hermes hooks (block, escalate to a human, log every trace), a paired-case bias test with an AI Governance Report on IMDA's Model AI Governance Framework for Agentic AI, and an attack, traceability check and incident report. Seven labs replace six.", TRAINER), ("3.1", "30 November 2026", "Course retitled Security and Governance for AI Agents (was AI Agent Security). Simulator: a new exfiltration lab tab with four doors out, six controls and an x-of-4 score.", TRAINER)]
 
 _NW = [("Take Your Screenshot for Case Study Task 1", "Take Your Screenshot: Your Lab Record"), ("Take Your Screenshot for Case Study Task 2", "Take Your Screenshot: Your Lab Record"),
        ("Take Your Screenshot for Case Study Task 3", "Take Your Screenshot: Your Lab Record"),

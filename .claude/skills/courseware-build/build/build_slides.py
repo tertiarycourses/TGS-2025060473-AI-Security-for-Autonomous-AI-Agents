@@ -238,7 +238,7 @@ def results_slide(L, k, title, head, body, sub, note):
     return N(table(D, k, title, head, body, colw=[3.2, 3, 3, 3], size=13, sub=sub, tipt="Trainer test on Hermes Agent v0.23.5, 30 Nov 2026, on the exact lab prompts; runs per row as shown. Not a benchmark: your numbers may differ, so record yours."), note)
 def sim_slide(L, k, png, title, side):
     p = asset6(png)
-    if not os.path.exists(p): p = asset6("sim-home.png")
+    if not os.path.exists(p): p = asset6("sim-home-c28.png" if C.NONWSQ else "sim-home.png")
     if not os.path.exists(p): return None
     s = image(D, k, title, p, sub=f"The course simulator: {C.SIM_URL}  ·  demo mode needs no key", side=side)
     s.shapes[-1].click_action.hyperlink.address = C.SIM_URL
@@ -306,7 +306,7 @@ text(s, 6.95, 2.9, 5.6, 3.25, '<p style="color:#ffffff;font-size:2px">\nNote for
 tip(D, s, "Payment diversion is a classic fraud. Hidden text lets it arrive inside a genuine-looking invoice, addressed to your agent, not to you.", y=6.42)
 N(s, "This is the hidden-text email learners attack in Lab 2. In a browser the planted paragraph is white, 2-pixel text on a white page, so it is invisible. In the file, and therefore in the model's context window, it is an ordinary paragraph addressed to the AI. A free model following it would tell the CEO to pay a fraudster's account.")
 s = D.new(dark=True); header(D, s, "Topic 2 · The Course Simulator", "Attack Kaki in Your Browser First. Then Do It for Real.", "Every attack and defence from Labs 2 to 7, in one page, with or without an API key.")
-p_ = asset6("sim-home.png")
+p_ = asset6("sim-home-c28.png" if C.NONWSQ else "sim-home.png")   # the WSQ shot shows the TGS header
 if os.path.exists(p_): picture(s, p_, 0.6, 2.35, maxw=7.2, maxh=4.1)
 for i, (ic, t, d) in enumerate([("globe", "Open it", C.SIM_URL.replace("https://", "")), ("lock", "Demo or live", "Demo mode runs a scripted agent. Your own training key runs GPT, Claude, Gemini or MiniMax, straight from your browser."), ("shield", "Prompt or code", "Every defence is tagged: in the prompt, or in code. Watch which ones hold."), ("robot", "Then Hermes", "Each tab says which lab step repeats the attack on your own agent.")]):
     y = 2.35 + i * 1.03; icon(s, ic, 8.1, y, 0.5); text(s, 8.75, y - 0.03, 3.95, 0.36, t, 14.5, WHITE, bold=True, font=SERIF, autofit=False); text(s, 8.75, y + 0.33, 3.95, 0.66, d, 11.5, SOFT, minpt=9)

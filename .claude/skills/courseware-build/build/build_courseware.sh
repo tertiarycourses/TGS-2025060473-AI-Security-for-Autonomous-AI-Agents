@@ -3,6 +3,8 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../../../.." && pwd)"; CW="$REPO/courseware"; SOFFICE="${SOFFICE:-soffice -env:UserInstallation=file:///tmp/lo_tgs60473_build}"   # own LibreOffice profile: parallel sessions kill the shared one
 NAME=$(cd "$HERE" && python3 -c "import course_data as C;print(C.DECK_NAME)"); LP=$(cd "$HERE" && python3 -c "import course_data as C;print(C.LP_NAME)"); LG=$(cd "$HERE" && python3 -c "import course_data as C;print(C.LG_NAME)")
+# iCloud evicts assets ("dataless" files that Pillow cannot read, 30 Nov 2026): read them all once so they download first.
+find "$REPO/courseware/assets" -type f -exec cat {} + >/dev/null
 python3 "$HERE/build_labs.py"
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --hide-scrollbars --window-size=1400,1000 --screenshot="$CW/assets/v5/prompts-page.png" "file://$REPO/prompts/index.html" >/dev/null 2>&1 || true
 python3 "$HERE/build_slides.py"
